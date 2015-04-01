@@ -36,8 +36,19 @@ These optimizations are being worked on in the opt-js branch.
 
 1. Use fast loop to check equality. Douglas Crockford would not approve: https://www.youtube.com/watch?v=taaEzHI9xyY&t=50m42s
 
-Also fixes Bug 1
+Fixes Bug 1
 
 #####8 - min
 1. For loop rather than .each(fn)
 2. values caching
+
+#####9 - max
+1. For loop rather than .each(fn)
+2. values caching
+
+#####10 - max
+1. For loop rather than .forEach(fn)
+2. values caching
+
+#####11 - max
+1. Remove inner function call
