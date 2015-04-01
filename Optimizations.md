@@ -1,5 +1,3 @@
-# Optimizations
-
 These optimizations are being worked on in the opt-js branch.
 
 **Apply to Vector**
