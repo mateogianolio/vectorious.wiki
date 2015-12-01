@@ -9,22 +9,19 @@ $ node
 Vector {
   type: [Function: Float64Array],
   length: 3,
-  buffer: ArrayBuffer {},
-  values: Float64Array { '0': 1, '1': 2, '2': 3 } }
+  data: Float64Array { '0': 1, '1': 2, '2': 3 } }
 
 > new v.Vector(Float32Array, 1, 2, 3);
 Vector {
   type: [Function: Float32Array],
   length: 3,
-  buffer: ArrayBuffer {},
-  values: Float32Array { '0': 1, '1': 2, '2': 3 } }
+  data: Float32Array { '0': 1, '1': 2, '2': 3 } }
 
 > new v.Vector([1, 2, 3]);
 Vector {
   type: [Function: Float64Array],
   length: 3,
-  buffer: ArrayBuffer {},
-  values: Float64Array { '0': 1, '1': 2, '2': 3 } }
+  data: Float64Array { '0': 1, '1': 2, '2': 3 } }
 ```
 
 
