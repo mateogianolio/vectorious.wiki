@@ -1,5 +1,3 @@
-## [&uarr;](#vectorious) Vector
-
 The following vector operations and methods are implemented in ```vector.js```.
 
 * [```add```](#user-content-vector_add)
