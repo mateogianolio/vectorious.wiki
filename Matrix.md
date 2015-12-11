@@ -1,395 +1,257 @@
-# Matrix
+The following matrix operations and methods are implemented in ```matrix.js```.
 
-Creates a `Matrix` from the supplied arguments.
+* [```add```](#user-content-matrix_add)
+* [```subtract```](#user-content-matrix_subtract)
+* [```scale```](#user-content-matrix_scale)
+* [```multiply```](#user-content-matrix_multiply)
+* [```transpose```](#user-content-matrix_transpose)
+* [```inverse```](#user-content-matrix_inverse)
+* [```gauss```](#user-content-matrix_gauss)
+* [```pivotize```](#user-content-matrix_pivotize)
+* [```lu```](#user-content-matrix_lu)
+* [```diag```](#user-content-matrix_diag)
+* [```augment```](#user-content-matrix_augment)
+* [```trace```](#user-content-matrix_trace)
+* [```determinant```](#user-content-matrix_determinant)
+* [```identity```](#user-content-matrix_identity)
+* [```magic```](#user-content-matrix_magic)
+* [```zeros```](#user-content-matrix_zeros)
+* [```ones```](#user-content-matrix_ones)
+* [```equals```](#user-content-matrix_equals)
+* [```get```](#user-content-matrix_get)
+* [```set```](#user-content-matrix_set)
+* [```swap```](#user-content-matrix_swap)
+* [```map```](#user-content-matrix_map)
+* [```each```](#user-content-matrix_each)
+* [```toString```](#user-content-matrix_toString)
+* [```toArray```](#user-content-matrix_toArray)
+
+<p id="matrix_add"></p>
+
 ```javascript
-$ node
-> var v = require('vectorious');
-
-> new v.Matrix([[1, 2], [3, 4]]]);
-Matrix {
-  shape: [ 2, 2 ],
-  data: Float64Array { '0': 1, '1': 2, '2': 3, '3': 4 },
-  type: [Function: Float64Array] }
-
-> new v.Matrix(new Float32Array([1, 2, 3, 4]), { shape: [2, 2] });
-Matrix {
-  shape: [ 2, 2 ],
-  data: Float32Array { '0': 1, '1': 2, '2': 3, '3': 4 },
-  type: [Function: Float32Array] }
-
-> new v.Matrix(new v.Vector(1, 2));
-Matrix {
-  shape: [ 2, 1 ],
-  data: Float64Array { '0': 1, '1': 2 },
-  type: [Function: Float64Array] }
+// (Matrix, Matrix) => (Matrix)
+Matrix.add = function(a, b)
+Matrix.prototype.add = function(matrix)
 ```
 
+[Add](http://en.wikipedia.org/wiki/Matrix_addition) two matrices together.
 
+<p id="matrix_subtract"></p>
 
-* * *
+```javascript
+// (Matrix, Matrix) => (Matrix)
+Matrix.subtract = function(a, b)
+Matrix.prototype.subtract = function(matrix)
+```
 
-### Matrix.constructor() 
+Subtract two matrices.
 
-Creates a `Matrix` from the supplied arguments.
+<p id="matrix_scale"></p>
 
+```javascript
+// (Matrix, Number) => (Matrix)
+Matrix.prototype.scale = function(scalar)
+```
 
+Multiply all elements in matrix with a [scalar](http://en.wikipedia.org/wiki/Matrix_multiplication#Scalar_multiplication).
 
-### Matrix.add(a, b) 
+<p id="matrix_multiply"></p>
 
-Static method. Adds two matrices `a` and `b` together.
+```javascript
+// (Matrix, Matrix) => (Matrix)
+Matrix.multiply = function(a, b)
+Matrix.prototype.multiply = function(matrix)
+```
 
-**Parameters**
+[Multiply](http://en.wikipedia.org/wiki/Matrix_multiplication#Matrix_product_.28two_matrices.29) two matrices together.
 
-**a**: `Matrix`, -
+<p id="matrix_transpose"></p>
 
-**b**: `Matrix`, -
+```javascript
+// (Matrix) => (Matrix)
+Matrix.prototype.transpose = function()
+```
 
-**Returns**: `Matrix`, a new matrix containing the sum of `a` and `b`
+[Transpose](http://en.wikipedia.org/wiki/Transpose) a matrix.
 
+<p id="matrix_gauss"></p>
 
-### Matrix.add(a, b) 
+```javascript
+// (Matrix, Boolean) => (Matrix)
+Matrix.prototype.gauss = function()
+```
 
-Adds `matrix` to current matrix.
+Convert a matrix to [reduced row echelon (RREF)](http://en.wikipedia.org/wiki/Row_echelon_form#Reduced_row_echelon_form) form using [Gauss-Jordan eliminiation](http://en.wikipedia.org/wiki/Gaussian_elimination).
 
-**Parameters**
+<p id="matrix_pivotize"></p>
 
-**a**: `Matrix`, -
+```javascript
+// (Matrix) => ([Matrix, Number])
+Matrix.prototype.pivotize = function()
+```
 
-**b**: `Matrix`, -
+Get the pivot permutation matrix ```P``` and corresponding determinant ```sign``` in the form of the array ```[P, sign]``` (used in [LU factorization](http://en.wikipedia.org/wiki/LU_decomposition)).
 
-**Returns**: `Matrix`, `this`
+<p id="matrix_lu"></p>
 
+```javascript
+// (Matrix) => ([Matrix, Matrix, [Matrix, Number]])
+Matrix.prototype.lu = function()
+```
 
-### Matrix.subtract(a, b) 
+Get the [LU factorization](http://en.wikipedia.org/wiki/LU_decomposition) of a matrix in the form of the array  ```[L, U, P]```, where ```P``` is the return value of [```pivotize()```](#user-content-matrix_pivotize).
 
-Static method. Subtracts the matrix `b` from matrix `a`.
+<p id="matrix_inverse"></p>
 
-**Parameters**
+```javascript
+// (Matrix) => (Matrix)
+Matrix.prototype.inverse = function()
+```
 
-**a**: `Matrix`, -
+Get the [inverse](http://en.wikipedia.org/wiki/Invertible_matrix) of any invertible square matrix using [Gauss-Jordan elimination](http://en.wikipedia.org/wiki/Gaussian_elimination#Finding_the_inverse_of_a_matrix).
 
-**b**: `Matrix`, -
+<p id="matrix_diag"></p>
 
-**Returns**: `Matrix`, a new matrix containing the difference between `a` and `b`
+```javascript
+// (Matrix) => (Vector)
+Matrix.prototype.diag = function()
+```
 
+Get [matrix diagonal](http://en.wikipedia.org/wiki/Main_diagonal) as a ```Vector```.
 
-### Matrix.subtract(a, b) 
+<p id="matrix_augment"></p>
 
-Subtracts `matrix` from current matrix.
+```javascript
+// (Matrix, Matrix) => (Matrix)
+Matrix.augment = function(a, b)
+Matrix.prototype.augment = function(matrix)
+```
 
-**Parameters**
+Create an [augmented matrix](http://en.wikipedia.org/wiki/Augmented_matrix).
 
-**a**: `Matrix`, -
+<p id="matrix_trace"></p>
 
-**b**: `Matrix`, -
+```javascript
+// (Matrix) => (Number)
+Matrix.prototype.trace = function()
+```
 
-**Returns**: `Matrix`, `this`
+Get [matrix trace](http://en.wikipedia.org/wiki/Trace_(linear_algebra)) (the sum of the diagonal).
 
+<p id="matrix_determinant"></p>
 
-### Matrix.scale(a, scalar) 
+```javascript
+// (Matrix) => (Number)
+Matrix.prototype.determinant = function()
+```
 
-Static method. Multiplies all elements of a matrix `a` with a specified `scalar`.
+Get [matrix determinant](http://en.wikipedia.org/wiki/Determinant) (*note:* inefficient for large matrices).
 
-**Parameters**
+<p id="matrix_identity"></p>
 
-**a**: `Matrix`, -
+```javascript
+// (Number) => (Matrix)
+Matrix.identity = function(size, [type])
+```
 
-**scalar**: `Number`, -
+Create a ```size x size``` [identity matrix](http://en.wikipedia.org/wiki/Identity_matrix). ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
-**Returns**: `Matrix`, a new scaled matrix
+<p id="matrix_magic"></p>
 
+```javascript
+// (Number) => (Matrix)
+Matrix.magic = function(size, [type])
+```
 
-### Matrix.scale(scalar) 
+Create a ```size x size``` [magic square matrix](http://en.wikipedia.org/wiki/Magic_square). ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
-Multiplies all elements of current matrix with a specified `scalar`.
+<p id="matrix_zeros"></p>
 
-**Parameters**
+```javascript
+// (Number, Number) => (Matrix)
+Matrix.zeros = function(i, j, [type])
+```
 
-**scalar**: `Number`, -
+Create an ```i x j``` matrix of zeros. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
-**Returns**: `Matrix`, `this`
+<p id="matrix_ones"></p>
 
+```javascript
+// (Number, Number) => (Matrix)
+Matrix.ones = function(i, j, [type])
+```
 
-### Matrix.zeros(i, j, type) 
+Create an ```i x j``` matrix of ones. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
-Static method. Creates an `i x j` matrix containing zeros (`0`), takes an
-optional `type` argument which should be an instance of `TypedArray`.
+<p id="matrix_equals"></p>
 
-**Parameters**
+```javascript
+// (Matrix, Matrix) => (Boolean)
+Matrix.equals = function(a, b)
+Matrix.prototype.equals = function(matrix)
+```
 
-**i**: `Number`, -
+Compare two matrices.
 
-**j**: `Number`, -
+<p id="matrix_get"></p>
 
-**type**: `TypedArray`, -
+```javascript
+// (Matrix, Number, Number) => (Number)
+Matrix.prototype.get = function(i, j)
+```
 
-**Returns**: `Matrix`, a matrix of the specified dimensions and `type`
+Get element at row ```i```, column ```j```.
 
+<p id="matrix_set"></p>
 
-### Matrix.ones(i, j, type) 
+```javascript
+// (Matrix, Number, Number, Number) => (Matrix)
+Matrix.prototype.set = function(i, j, value)
+```
 
-Static method. Creates an `i x j` matrix containing ones (`1`), takes an
-optional `type` argument which should be an instance of `TypedArray`.
+Set the value of an element at row ```i```, column ```j```.
 
-**Parameters**
+<p id="matrix_swap"></p>
 
-**i**: `Number`, -
+```javascript
+// (Matrix, Number, Number) => (Matrix)
+Matrix.prototype.swap = function(i, j)
+```
 
-**j**: `Number`, -
+Swaps the position of rows ```i``` and ```j```.
 
-**type**: `TypedArray`, -
+<p id="matrix_map"></p>
 
-**Returns**: `Matrix`, a matrix of the specified dimensions and `type`
+```javascript
+// (Matrix, Function) => (Matrix)
+Matrix.prototype.map = function(callback)
+```
 
+Maps a function ```callback``` to all elements of the matrix.
 
-### Matrix.multiply(a, b) 
+<p id="matrix_each"></p>
 
-Static method. Multiplies two matrices `a` and `b` of matching dimensions.
+```javascript
+// (Matrix, Function) => (Matrix)
+Matrix.prototype.each = function(callback)
+```
 
-**Parameters**
+Calls ```callback(row, index)``` for each row in the matrix.
 
-**a**: `Matrix`, -
+<p id="matrix_toString"></p>
 
-**b**: `Matrix`, -
+```javascript
+// (Matrix) => (String)
+Matrix.prototype.toString = function()
+```
 
-**Returns**: `Matrix`, a new resultant matrix containing the matrix product of `a` and `b`
+Convert matrix to string.
 
+<p id="matrix_toArray"></p>
 
-### Matrix.multiply(a, b) 
+```javascript
+// (Matrix) => (Array)
+Matrix.prototype.toArray = function()
+```
 
-Multiplies current matrix with `matrix`.
-
-**Parameters**
-
-**a**: `Matrix`, -
-
-**b**: `Matrix`, -
-
-**Returns**: `Matrix`, a new resultant matrix containing the matrix product of `a` and `b`
-
-
-### Matrix.transpose() 
-
-Transposes a matrix (mirror across the diagonal).
-
-**Returns**: `Matrix`, a new resultant transposed matrix
-
-
-### Matrix.inverse() 
-
-Determines the inverse of any invertible square matrix using
-Gaussian elimination.
-
-**Returns**: `Matrix`, the inverse of the matrix
-
-
-### Matrix.gauss() 
-
-Performs Gaussian elimination on a matrix.
-
-**Returns**: `Matrix`, the matrix in reduced row echelon form
-
-
-### Matrix.pivotize() 
-
-Pivots a matrix until elements are in upper triangular form
-
-**Returns**: `Array`, a tuple of the resultant pivotized matrix and its sign
-(used in LU factorization).
-
-
-### Matrix.lu() 
-
-Performs LU factorization on a matrix.
-
-**Returns**: `Array`, a triple (3-tuple) of the lower triangular resultant matrix `L`, the upper
-triangular resultant matrix `U` and the pivot matrix `P`
-
-
-### Matrix.augment(a, b) 
-
-Static method. Augments two matrices `a` and `b` of matching dimensions
-(appends `b` to `a`).
-
-**Parameters**
-
-**a**: `Matrix`, -
-
-**b**: `Matrix`, -
-
-**Returns**: `Matrix`, the resultant matrix of `b` appended to `a`
-
-
-### Matrix.augment(matrix) 
-
-Augments `matrix` with current matrix.
-
-**Parameters**
-
-**matrix**: `Matrix`, -
-
-**Returns**: `Matrix`, `this`
-
-
-### Matrix.identity(size, type) 
-
-Static method. Creates an identity matrix of `size`, takes an optional `type` argument
-which should be an instance of `TypedArray`.
-
-**Parameters**
-
-**size**: `Number`, -
-
-**type**: `TypedArray`, -
-
-**Returns**: `Matrix`, an identity matrix of the specified `size` and `type`
-
-
-### Matrix.magic(size, type) 
-
-Static method. Creates a magic square matrix of `size`, takes an optional `type` argument
-which should be an instance of `TypedArray`.
-
-**Parameters**
-
-**size**: `Number`, -
-
-**type**: `Number`, -
-
-**Returns**: `Matrix`, a magic square matrix of the specified `size` and `type`
-
-
-### Matrix.diag() 
-
-Gets the diagonal of a matrix.
-
-**Returns**: `Vector`, the diagonal of the matrix as a vector
-
-
-### Matrix.determinant() 
-
-Gets the determinant of any square matrix using LU factorization.
-
-**Returns**: `Number`, the determinant of the matrix
-
-
-### Matrix.trace() 
-
-Gets the trace of the matrix (the sum of all diagonal elements).
-
-**Returns**: `Number`, the trace of the matrix
-
-
-### Matrix.equals(a, b) 
-
-Static method. Checks the equality of two matrices `a` and `b`.
-
-**Parameters**
-
-**a**: `Matrix`, -
-
-**b**: `Matrix`, -
-
-**Returns**: `Boolean`, `true` if equal, `false` otherwise
-
-
-### Matrix.equals(matrix) 
-
-Checks the equality of `matrix` and current matrix.
-
-**Parameters**
-
-**matrix**: `Matrix`, -
-
-**Returns**: `Boolean`, `true` if equal, `false` otherwise
-
-
-### Matrix.get(i, j) 
-
-Gets the value of the element in row `i`, column `j` of current matrix
-
-**Parameters**
-
-**i**: `Number`, -
-
-**j**: `Number`, -
-
-**Returns**: `Number`, the element at row `i`, column `j` of current matrix
-
-
-### Matrix.set(i, j, value) 
-
-Sets the element at row `i`, column `j` to value
-
-**Parameters**
-
-**i**: `Number`, -
-
-**j**: `Number`, -
-
-**value**: `Number`, -
-
-**Returns**: `Matrix`, `this`
-
-
-### Matrix.swap(i, j) 
-
-Swaps two rows `i` and `j` in a matrix
-
-**Parameters**
-
-**i**: `Number`, -
-
-**j**: `Number`, -
-
-**Returns**: `Matrix`, `this`
-
-
-### Matrix.map(callback) 
-
-Maps a function `callback` to all elements of a copy of current matrix.
-
-**Parameters**
-
-**callback**: `function`, -
-
-**Returns**: `Matrix`, the resultant mapped matrix
-
-
-### Matrix.each(callback) 
-
-Functional version of for-looping the rows in a matrix, is
-equivalent to `Array.prototype.forEach`.
-
-**Parameters**
-
-**callback**: `function`, -
-
-**Returns**: `Matrix`, `this`
-
-
-### Matrix.toString() 
-
-Converts current matrix into a readable formatted string
-
-**Returns**: `String`, a string of the matrix' contents
-
-
-### Matrix.toArray() 
-
-Converts current matrix into a two-dimensional array
-
-**Returns**: `Array`, an array of the matrix' contents
-
-
-
-* * *
-
-
-
-
-
-
-
-
-
+Convert matrix to array.
