@@ -1,3 +1,22 @@
+A matrix is a two-dimensional representation of a vector stored in a one-dimensional array. For performance reasons the data is stored by default in a `Float64Array`.
+
+You can create a matrix by passing a two-dimensional array to the `Matrix` constructor:
+
+```javascript
+var matrix = new vectorious.Matrix([[1, 2], [3, 4]]);
+
+// or, with a typed array:
+matrix = new vectorious.Matrix(new Uint8Array([1, 2, 3, 4]), { shape: [2, 2] });
+// matrix type is now Uint8Array instead of Float64Array
+```
+
+You can also create a matrix with a one-dimensional `Vector`, as long as you supply the desired matrix shape as the second argument:
+
+```javascript
+var vector = new vectorious.Vector([1, 2, 3, 4]);
+var matrix = new vectorious.Matrix(vector, { shape: [2, 2] });
+```
+
 The following matrix operations and methods are implemented in `matrix.js`.
 
 #### List of operations
