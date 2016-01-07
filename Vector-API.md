@@ -12,7 +12,7 @@ vector = new vectorious.Vector(new Uint8Array([1, 2, 3, 4]));
 
 The following vector operations and methods are implemented in ```vector.js```.
 
-#### List of operations
+### List of operations
 
 * [```add```](#add)
 * [```subtract```](#subtract)
