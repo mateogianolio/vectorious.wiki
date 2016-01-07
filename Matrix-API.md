@@ -14,6 +14,7 @@ You can also create a matrix with a one-dimensional `Vector`, as long as you sup
 
 ```javascript
 var vector = new vectorious.Vector([1, 2, 3, 4]);
+
 matrix = new vectorious.Matrix(vector, { shape: [2, 2] });
 ```
 
