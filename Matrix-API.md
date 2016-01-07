@@ -10,7 +10,7 @@ matrix = new vectorious.Matrix(new Uint8Array([1, 2, 3, 4]), { shape: [2, 2] });
 // matrix type is now Uint8Array instead of Float64Array
 ```
 
-You can also create a matrix with a one-dimensional `Vector`, as long as you supply the desired matrix shape as the second argument:
+You can also create a matrix with a `Vector`, as long as you supply the desired matrix shape as the second argument:
 
 ```javascript
 var vector = new vectorious.Vector([1, 2, 3, 4]);
