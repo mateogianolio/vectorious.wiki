@@ -1,5 +1,7 @@
 The following matrix operations and methods are implemented in `matrix.js`.
 
+#### Test-header
+
 * [`add`](#user-content-matrix_add)
 * [`subtract`](#user-content-matrix_subtract)
 * [`scale`](#user-content-matrix_scale)
