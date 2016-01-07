@@ -1,3 +1,15 @@
+A vector is a one-dimensional representation of data, analogous to an array. Under the hood it is by default represented by a `Float64Array`.
+
+A `Vector` can be created with a regular array:
+
+```javascript
+var vector = new vectorious.Vector([1, 2, 3, 4]);
+
+// or, with a typed array:
+vector = new vectorious.Vector(new Uint8Array([1, 2, 3, 4]));
+// vector is now of type Uint8Array
+```
+
 The following vector operations and methods are implemented in ```vector.js```.
 
 #### List of operations
