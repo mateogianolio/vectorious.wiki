@@ -3,8 +3,8 @@ From `4.0.0` all prototype methods that operate on vectors/matrices work **in-pl
 ```javascript
 var vectorious = require('vectorious');
 
-var a = vectorious.Vector([1, 2, 3]),
-    b = vectorious.Vector([4, 5, 6]);
+var a = new vectorious.Vector([1, 2, 3]),
+    b = new vectorious.Vector([4, 5, 6]);
 
 a.add(b);
 // a now contains [5, 7, 9] ([1, 2, 3] + [4, 5, 6])
