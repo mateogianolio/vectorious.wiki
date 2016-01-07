@@ -20,7 +20,7 @@ matrix = new vectorious.Matrix(vector, { shape: [2, 2] });
 
 The following matrix operations and methods are implemented in `matrix.js`.
 
-#### List of operations
+### List of operations
 
 * [`add`](#add)
 * [`subtract`](#subtract)
