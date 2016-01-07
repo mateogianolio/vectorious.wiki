@@ -1,30 +1,32 @@
-The following matrix operations and methods are implemented in ```matrix.js```.
+The following matrix operations and methods are implemented in `matrix.js`.
 
-* [```add```](#user-content-matrix_add)
-* [```subtract```](#user-content-matrix_subtract)
-* [```scale```](#user-content-matrix_scale)
-* [```multiply```](#user-content-matrix_multiply)
-* [```transpose```](#user-content-matrix_transpose)
-* [```inverse```](#user-content-matrix_inverse)
-* [```gauss```](#user-content-matrix_gauss)
-* [```pivotize```](#user-content-matrix_pivotize)
-* [```lu```](#user-content-matrix_lu)
-* [```diag```](#user-content-matrix_diag)
-* [```augment```](#user-content-matrix_augment)
-* [```trace```](#user-content-matrix_trace)
-* [```determinant```](#user-content-matrix_determinant)
-* [```identity```](#user-content-matrix_identity)
-* [```magic```](#user-content-matrix_magic)
-* [```zeros```](#user-content-matrix_zeros)
-* [```ones```](#user-content-matrix_ones)
-* [```equals```](#user-content-matrix_equals)
-* [```get```](#user-content-matrix_get)
-* [```set```](#user-content-matrix_set)
-* [```swap```](#user-content-matrix_swap)
-* [```map```](#user-content-matrix_map)
-* [```each```](#user-content-matrix_each)
-* [```toString```](#user-content-matrix_toString)
-* [```toArray```](#user-content-matrix_toArray)
+* [`add`](#user-content-matrix_add)
+* [`subtract`](#user-content-matrix_subtract)
+* [`scale`](#user-content-matrix_scale)
+* [`multiply`](#user-content-matrix_multiply)
+* [`transpose`](#user-content-matrix_transpose)
+* [`inverse`](#user-content-matrix_inverse)
+* [`gauss`](#user-content-matrix_gauss)
+* [`pivotize`](#user-content-matrix_pivotize)
+* [`lu`](#user-content-matrix_lu)
+* [`diag`](#user-content-matrix_diag)
+* [`augment`](#user-content-matrix_augment)
+* [`trace`](#user-content-matrix_trace)
+* [`determinant`](#user-content-matrix_determinant)
+* [`identity`](#user-content-matrix_identity)
+* [`magic`](#user-content-matrix_magic)
+* [`zeros`](#user-content-matrix_zeros)
+* [`ones`](#user-content-matrix_ones)
+* [`random`](#user-content-matrix_random)
+* [`equals`](#user-content-matrix_equals)
+* [`get`](#user-content-matrix_get)
+* [`set`](#user-content-matrix_set)
+* [`swap`](#user-content-matrix_swap)
+* [`map`](#user-content-matrix_map)
+* [`each`](#user-content-matrix_each)
+* [`toString`](#user-content-matrix_toString)
+* [`toArray`](#user-content-matrix_toArray)
+* [`toVector`](#user-content-matrix_toVector)
 
 <p id="matrix_add"></p>
 
@@ -183,6 +185,15 @@ Matrix.ones = function(i, j, [type])
 
 Create an ```i x j``` matrix of ones. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
+<p id="matrix_random"></p>
+
+```javascript
+// (Number, Number) => (Matrix)
+Matrix.random = function(i, j, [type])
+```
+
+Create an `i x j` matrix containing random values between `0` and `1`. `type` is optional and specifies the type of `TypedArray` used in computations.
+
 <p id="matrix_equals"></p>
 
 ```javascript
@@ -255,3 +266,12 @@ Matrix.prototype.toArray = function()
 ```
 
 Convert matrix to array.
+
+<p id="matrix_toVector"></p>
+
+```javascript
+// (Matrix) => (Array)
+Matrix.prototype.toVector = function()
+```
+
+Convert matrix to `Vector`.
