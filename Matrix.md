@@ -1,8 +1,8 @@
 The following matrix operations and methods are implemented in `matrix.js`.
 
-#### Test-header
+#### List of operations
 
-* [`add`](#user-content-matrix_add)
+* [`add`](#Add)
 * [`subtract`](#user-content-matrix_subtract)
 * [`scale`](#user-content-matrix_scale)
 * [`multiply`](#user-content-matrix_multiply)
@@ -30,7 +30,7 @@ The following matrix operations and methods are implemented in `matrix.js`.
 * [`toArray`](#user-content-matrix_toArray)
 * [`toVector`](#user-content-matrix_toVector)
 
-<p id="matrix_add"></p>
+#### Add
 
 ```javascript
 // (Matrix, Matrix) => (Matrix)
