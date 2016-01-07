@@ -26,9 +26,9 @@ The following matrix operations and methods are implemented in `matrix.js`.
 * [`swap`](#swap)
 * [`map`](#map)
 * [`each`](#each)
-* [`toString`](#toString)
-* [`toArray`](#toArray)
-* [`toVector`](#toVector)
+* [`toString`](#tostring)
+* [`toArray`](#toarray)
+* [`toVector`](#tovector)
 
 #### Add
 
