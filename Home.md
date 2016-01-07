@@ -16,10 +16,10 @@ Vector.add(a, b);
 Conversions between matrices and vectors (continuing from the above example):
 
 ```javascript
-var A = new Matrix(a);
+var A = new vectorious.Matrix(a);
 // returns a new 3 x 1 matrix containing [[5, 7, 9]]
 
-B = new Matrix(a, { shape: [1, 3] });
+B = new vectorious.Matrix(a, { shape: [1, 3] });
 // returns a new 1 x 3 matrix containing [[5, 7, 9]]
 
 A.toVector();
