@@ -50,7 +50,7 @@ The following matrix operations and methods are implemented in `matrix.js`.
 * [`toArray`](#toarray)
 * [`toVector`](#tovector)
 
-#### Add
+#### add
 
 ```javascript
 // (Matrix, Matrix) => (Matrix)
@@ -62,7 +62,7 @@ Matrix.prototype.add = function(matrix)
 
 [Add](http://en.wikipedia.org/wiki/Matrix_addition) two matrices together.
 
-#### Subtract
+#### subtract
 
 ```javascript
 // (Matrix, Matrix) => (Matrix)
@@ -74,7 +74,7 @@ Matrix.prototype.subtract = function(matrix)
 
 Subtract two matrices.
 
-#### Scale
+#### scale
 
 ```javascript
 // (Matrix, Number) => (Matrix)
@@ -86,7 +86,7 @@ Matrix.prototype.scale = function(scalar)
 
 Multiply all elements in matrix with a [scalar](http://en.wikipedia.org/wiki/Matrix_multiplication#Scalar_multiplication).
 
-#### Multiply
+#### multiply
 
 ```javascript
 // (Matrix, Matrix) => (Matrix)
@@ -98,7 +98,7 @@ Matrix.prototype.multiply = function(matrix)
 
 [Multiply](http://en.wikipedia.org/wiki/Matrix_multiplication#Matrix_product_.28two_matrices.29) two matrices together.
 
-#### Transpose
+#### transpose
 
 ```javascript
 // (Matrix) => (Matrix)
@@ -110,7 +110,7 @@ Matrix.prototype.transpose = function()
 
 [Transpose](http://en.wikipedia.org/wiki/Transpose) a matrix.
 
-#### Gauss
+#### gauss
 
 ```javascript
 // (this) => (Matrix)
@@ -119,7 +119,7 @@ Matrix.prototype.gauss = function()
 
 Convert a matrix to [reduced row echelon (RREF)](http://en.wikipedia.org/wiki/Row_echelon_form#Reduced_row_echelon_form) form using [Gauss-Jordan eliminiation](http://en.wikipedia.org/wiki/Gaussian_elimination).
 
-#### Pivotize
+#### pivotize
 
 ```javascript
 // (this) => ([Matrix, Number])
@@ -128,7 +128,7 @@ Matrix.prototype.pivotize = function()
 
 Get the pivot permutation matrix ```P``` and corresponding determinant ```sign``` in the form of the array ```[P, sign]``` (used in [LU factorization](http://en.wikipedia.org/wiki/LU_decomposition)).
 
-#### LU
+#### lu
 
 ```javascript
 // (this) => ([Matrix, Matrix, [Matrix, Number]])
@@ -137,7 +137,7 @@ Matrix.prototype.lu = function()
 
 Get the [LU factorization](http://en.wikipedia.org/wiki/LU_decomposition) of a matrix in the form of the array  ```[L, U, P]```, where ```P``` is the return value of [```pivotize()```](#user-content-matrix_pivotize).
 
-#### Inverse
+#### inverse
 
 ```javascript
 // (this) => (Matrix)
@@ -146,7 +146,7 @@ Matrix.prototype.inverse = function()
 
 Get the [inverse](http://en.wikipedia.org/wiki/Invertible_matrix) of any invertible square matrix using [Gauss-Jordan elimination](http://en.wikipedia.org/wiki/Gaussian_elimination#Finding_the_inverse_of_a_matrix).
 
-#### Diag
+#### diag
 
 ```javascript
 // (this) => (Vector)
@@ -155,7 +155,7 @@ Matrix.prototype.diag = function()
 
 Get [matrix diagonal](http://en.wikipedia.org/wiki/Main_diagonal) as a ```Vector```.
 
-#### Augment
+#### augment
 
 ```javascript
 // (Matrix, Matrix) => (Matrix)
@@ -167,7 +167,7 @@ Matrix.prototype.augment = function(matrix)
 
 Create an [augmented matrix](http://en.wikipedia.org/wiki/Augmented_matrix).
 
-#### Trace
+#### trace
 
 ```javascript
 // (this) => (Number)
@@ -176,7 +176,7 @@ Matrix.prototype.trace = function()
 
 Get [matrix trace](http://en.wikipedia.org/wiki/Trace_(linear_algebra)) (the sum of the diagonal).
 
-#### Determinant
+#### determinant
 
 ```javascript
 // (this) => (Number)
@@ -185,7 +185,7 @@ Matrix.prototype.determinant = function()
 
 Get [matrix determinant](http://en.wikipedia.org/wiki/Determinant) (*note:* inefficient for large matrices).
 
-#### Identity
+#### identity
 
 ```javascript
 // (Number) => (Matrix)
@@ -194,7 +194,7 @@ Matrix.identity = function(size, [type])
 
 Create a ```size x size``` [identity matrix](http://en.wikipedia.org/wiki/Identity_matrix). ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
-#### Magic
+#### magic
 
 ```javascript
 // (Number) => (Matrix)
@@ -203,7 +203,7 @@ Matrix.magic = function(size, [type])
 
 Create a ```size x size``` [magic square matrix](http://en.wikipedia.org/wiki/Magic_square). ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
-#### Zeros
+#### zeros
 
 ```javascript
 // (Number, Number) => (Matrix)
@@ -212,7 +212,7 @@ Matrix.zeros = function(i, j, [type])
 
 Create an ```i x j``` matrix of zeros. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
-#### Ones
+#### ones
 
 ```javascript
 // (Number, Number) => (Matrix)
@@ -221,7 +221,7 @@ Matrix.ones = function(i, j, [type])
 
 Create an ```i x j``` matrix of ones. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
-#### Random
+#### random
 
 ```javascript
 // (Number, Number) => (Matrix)
@@ -230,7 +230,7 @@ Matrix.random = function(i, j, [type])
 
 Create an `i x j` matrix containing random values between `0` and `1`. `type` is optional and specifies the type of `TypedArray` used in computations.
 
-#### Equals
+#### equals
 
 ```javascript
 // (Matrix, Matrix) => (Boolean)
@@ -242,7 +242,7 @@ Matrix.prototype.equals = function(matrix)
 
 Compare two matrices.
 
-#### Get
+#### get
 
 ```javascript
 // (this, Number, Number) => (Number)
@@ -251,7 +251,7 @@ Matrix.prototype.get = function(i, j)
 
 Get element at row ```i```, column ```j```.
 
-#### Set
+#### set
 
 ```javascript
 // (this, Number, Number, Number) => (this)
@@ -260,7 +260,7 @@ Matrix.prototype.set = function(i, j, value)
 
 Set the value of an element at row ```i```, column ```j```.
 
-#### Swap
+#### swap
 
 ```javascript
 // (this, Number, Number) => (this)
@@ -269,7 +269,7 @@ Matrix.prototype.swap = function(i, j)
 
 Swaps the position of rows ```i``` and ```j```.
 
-#### Map
+#### map
 
 ```javascript
 // (this, Function) => (this)
@@ -278,7 +278,7 @@ Matrix.prototype.map = function(callback)
 
 Maps a function ```callback``` to all elements of the matrix.
 
-#### Each
+#### each
 
 ```javascript
 // (this, Function) => (this)
