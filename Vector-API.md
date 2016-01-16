@@ -42,6 +42,8 @@ The following vector operations and methods are implemented in ```vector.js```.
 ```javascript
 // (Vector, Vector) => (Vector)
 Vector.add = function(a, b)
+
+// (this, Vector) => (this)
 Vector.prototype.add = function(vector)
 ```
 
@@ -52,6 +54,8 @@ Add two vectors together.
 ```javascript
 // (Vector, Vector) => (Vector)
 Vector.subtract = function(a, b)
+
+// (this, Vector) => (this)
 Vector.prototype.subtract = function(vector)
 ```
 
@@ -61,6 +65,9 @@ Subtract two vectors.
 
 ```javascript
 // (Vector, Number) => (Vector)
+Vector.scale = function(vector, scalar)
+
+// (this, Vector) => (this)
 Vector.prototype.scale = function(scalar)
 ```
 
@@ -70,6 +77,9 @@ Multiply a vector by a [scalar](http://en.wikipedia.org/wiki/Scalar_multiplicati
 
 ```javascript
 // (Vector) => (Vector)
+Vector.normalize = function()
+
+// (this) => (this)
 Vector.prototype.normalize = function()
 ```
 
@@ -80,6 +90,8 @@ Vector.prototype.normalize = function()
 ```javascript
 // (Vector, Vector) => (Number)
 Vector.dot = function(a, b)
+
+// (this, Vector) => (Number)
 Vector.prototype.dot = function(vector)
 ```
 
@@ -88,7 +100,7 @@ Get [dot product](http://en.wikipedia.org/wiki/Dot_product) of two vectors.
 #### Magnitude
 
 ```javascript
-// (Vector) => (Number)
+// (this) => (Number)
 Vector.prototype.magnitude = function()
 ```
 
@@ -99,6 +111,8 @@ Get [magnitude (norm)](http://en.wikipedia.org/wiki/Norm_(mathematics)#Euclidean
 ```javascript
 // (Vector, Vector) => (Angle)
 Vector.angle = function(a, b)
+
+// (this, Vector) => (Angle)
 Vector.prototype.angle = function(vector)
 ```
 
@@ -109,6 +123,8 @@ Get the angle (in radians) between two vectors.
 ```javascript
 // (Vector, Vector) => (Vector)
 Vector.project = function(a, b)
+
+// (this, Vector) => (Vector)
 Vector.prototype.project = function(vector)
 ```
 
@@ -155,6 +171,8 @@ Create a vector of `count` elements containing pseudo-random values between `0` 
 ```javascript
 // (Vector, Vector) => (Boolean)
 Vector.equals = function(a, b)
+
+// (this, Vector) => (Boolean)
 Vector.prototype.equals = function(vector)
 ```
 
@@ -163,7 +181,7 @@ Compare two vectors.
 #### Get
 
 ```javascript
-// (Vector, Number) => (Number)
+// (this, Number) => (Number)
 Vector.prototype.get = function(index)
 ```
 
@@ -172,7 +190,7 @@ Get value of an element at ```index```.
 #### Min
 
 ```javascript
-// (Vector) => (Number)
+// (this) => (Number)
 Vector.prototype.min = function()
 ```
 
@@ -181,7 +199,7 @@ Get the minimum value of a vector.
 #### Max
 
 ```javascript
-// (Vector) => (Number)
+// (this) => (Number)
 Vector.prototype.max = function()
 ```
 
@@ -190,7 +208,7 @@ Get the maximum value of a vector.
 #### Set
 
 ```javascript
-// (Vector, Number, Number) => (Vector)
+// (this, Number, Number) => (this)
 Vector.prototype.set = function(index, value)
 ```
 
@@ -201,6 +219,8 @@ Set value of an element at ```index```.
 ```javascript
 // (Vector, Vector) => (Vector)
 Vector.combine = function(a, b)
+
+// (this, Vector) => (Vector)
 Vector.prototype.combine = function(vector)
 ```
 
@@ -209,7 +229,7 @@ Combines two vectors.
 #### Push
 
 ```javascript
-// (Vector, Number) => (Vector)
+// (this, Number) => (this)
 Vector.prototype.push = function(value)
 ```
 
@@ -218,7 +238,7 @@ Pushes ```value``` into the vector.
 #### Map
 
 ```javascript
-// (Vector, Function) => (Vector)
+// (this, Function) => (this)
 Vector.prototype.map = function(callback)
 ```
 
@@ -227,7 +247,7 @@ Maps a function ```callback``` to all elements of the vector.
 #### Each
 
 ```javascript
-// (Vector, Function) => (Vector)
+// (this, Function) => (this)
 Vector.prototype.each = function(callback)
 ```
 
@@ -236,7 +256,7 @@ Calls ```callback(value, index)``` for each element in the vector.
 #### toString
 
 ```javascript
-// (Vector) => (String)
+// (this) => (String)
 Vector.prototype.toString = function()
 ```
 
@@ -245,7 +265,7 @@ Convert vector to string.
 #### toArray
 
 ```javascript
-// (Vector) => (Array)
+// (this) => (Array)
 Vector.prototype.toArray = function()
 ```
 
