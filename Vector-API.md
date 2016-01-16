@@ -37,7 +37,7 @@ The following vector operations and methods are implemented in ```vector.js```.
 * [```toString```](#tostring)
 * [```toArray```](#toarray)
 
-#### Add
+#### add
 
 ```javascript
 // (Vector, Vector) => (Vector)
@@ -49,7 +49,7 @@ Vector.prototype.add = function(vector)
 
 Add two vectors together.
 
-#### Subtract
+#### subtract
 
 ```javascript
 // (Vector, Vector) => (Vector)
@@ -61,7 +61,7 @@ Vector.prototype.subtract = function(vector)
 
 Subtract two vectors.
 
-#### Scale
+#### scale
 
 ```javascript
 // (Vector, Number) => (Vector)
@@ -73,7 +73,7 @@ Vector.prototype.scale = function(scalar)
 
 Multiply a vector by a [scalar](http://en.wikipedia.org/wiki/Scalar_multiplication).
 
-#### Normalize
+#### normalize
 
 ```javascript
 // (Vector) => (Vector)
@@ -85,7 +85,7 @@ Vector.prototype.normalize = function()
 
 [Normalize](http://en.wikipedia.org/wiki/Unit_vector) a vector.
 
-#### Dot
+#### dot
 
 ```javascript
 // (Vector, Vector) => (Number)
@@ -97,7 +97,7 @@ Vector.prototype.dot = function(vector)
 
 Get [dot product](http://en.wikipedia.org/wiki/Dot_product) of two vectors.
 
-#### Magnitude
+#### magnitude
 
 ```javascript
 // (this) => (Number)
@@ -106,7 +106,7 @@ Vector.prototype.magnitude = function()
 
 Get [magnitude (norm)](http://en.wikipedia.org/wiki/Norm_(mathematics)#Euclidean_norm) of vector.
 
-#### Angle
+#### angle
 
 ```javascript
 // (Vector, Vector) => (Angle)
@@ -118,7 +118,7 @@ Vector.prototype.angle = function(vector)
 
 Get the angle (in radians) between two vectors.
 
-#### Project
+#### project
 
 ```javascript
 // (Vector, Vector) => (Vector)
@@ -130,7 +130,7 @@ Vector.prototype.project = function(vector)
 
 [Project](http://en.wikipedia.org/wiki/Vector_projection) a vector onto another vector.
 
-#### Zeros
+#### zeros
 
 ```javascript
 // (Number) => (Vector)
@@ -139,7 +139,7 @@ Vector.zeros = function(count, [type])
 
 Create a vector of ```count``` zeros. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
-#### Ones
+#### ones
 
 ```javascript
 // (Number) => (Vector)
@@ -148,7 +148,7 @@ Vector.ones = function(count, [type])
 
 Create a vector of ```count``` ones. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
-#### Range
+#### range
 
 ```javascript
 // (Number, [Number], Number) => (Vector)
@@ -157,7 +157,7 @@ Vector.range = function(start, [step], end, [type])
 
 Create a vector containing the range from ```start``` to ```end``` in steps of ```step``` (optional). ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
-#### Random
+#### random
 
 ```javascript
 // (Number) => (Vector)
@@ -166,7 +166,7 @@ Vector.random = function(count, [type])
 
 Create a vector of `count` elements containing pseudo-random values between `0` and `1`. `type` is optional and specifies the type of `TypedArray` used in computations.
 
-#### Equals
+#### equals
 
 ```javascript
 // (Vector, Vector) => (Boolean)
@@ -178,7 +178,7 @@ Vector.prototype.equals = function(vector)
 
 Compare two vectors.
 
-#### Get
+#### get
 
 ```javascript
 // (this, Number) => (Number)
@@ -187,7 +187,7 @@ Vector.prototype.get = function(index)
 
 Get value of an element at ```index```.
 
-#### Min
+#### min
 
 ```javascript
 // (this) => (Number)
@@ -196,7 +196,7 @@ Vector.prototype.min = function()
 
 Get the minimum value of a vector.
 
-#### Max
+#### max
 
 ```javascript
 // (this) => (Number)
@@ -205,7 +205,7 @@ Vector.prototype.max = function()
 
 Get the maximum value of a vector.
 
-#### Set
+#### set
 
 ```javascript
 // (this, Number, Number) => (this)
@@ -214,7 +214,7 @@ Vector.prototype.set = function(index, value)
 
 Set value of an element at ```index```.
 
-#### Combine
+#### combine
 
 ```javascript
 // (Vector, Vector) => (Vector)
@@ -226,7 +226,7 @@ Vector.prototype.combine = function(vector)
 
 Combines two vectors.
 
-#### Push
+#### push
 
 ```javascript
 // (this, Number) => (this)
@@ -235,7 +235,7 @@ Vector.prototype.push = function(value)
 
 Pushes ```value``` into the vector.
 
-#### Map
+#### map
 
 ```javascript
 // (this, Function) => (this)
@@ -244,7 +244,7 @@ Vector.prototype.map = function(callback)
 
 Maps a function ```callback``` to all elements of the vector.
 
-#### Each
+#### each
 
 ```javascript
 // (this, Function) => (this)
