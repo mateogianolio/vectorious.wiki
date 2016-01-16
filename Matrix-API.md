@@ -55,6 +55,8 @@ The following matrix operations and methods are implemented in `matrix.js`.
 ```javascript
 // (Matrix, Matrix) => (Matrix)
 Matrix.add = function(a, b)
+
+// (this, Matrix) => (this)
 Matrix.prototype.add = function(matrix)
 ```
 
@@ -65,6 +67,8 @@ Matrix.prototype.add = function(matrix)
 ```javascript
 // (Matrix, Matrix) => (Matrix)
 Matrix.subtract = function(a, b)
+
+// (this, Matrix) => (this)
 Matrix.prototype.subtract = function(matrix)
 ```
 
@@ -74,6 +78,9 @@ Subtract two matrices.
 
 ```javascript
 // (Matrix, Number) => (Matrix)
+Matrix.scale = function(a, scalar)
+
+// (this, Number) => (this)
 Matrix.prototype.scale = function(scalar)
 ```
 
@@ -84,6 +91,8 @@ Multiply all elements in matrix with a [scalar](http://en.wikipedia.org/wiki/Mat
 ```javascript
 // (Matrix, Matrix) => (Matrix)
 Matrix.multiply = function(a, b)
+
+// (this, Matrix) => (Matrix)
 Matrix.prototype.multiply = function(matrix)
 ```
 
@@ -93,6 +102,9 @@ Matrix.prototype.multiply = function(matrix)
 
 ```javascript
 // (Matrix) => (Matrix)
+Matrix.transpose = function()
+
+// (this) => (this)
 Matrix.prototype.transpose = function()
 ```
 
@@ -101,7 +113,7 @@ Matrix.prototype.transpose = function()
 #### Gauss
 
 ```javascript
-// (Matrix, Boolean) => (Matrix)
+// (this) => (Matrix)
 Matrix.prototype.gauss = function()
 ```
 
@@ -110,7 +122,7 @@ Convert a matrix to [reduced row echelon (RREF)](http://en.wikipedia.org/wiki/Ro
 #### Pivotize
 
 ```javascript
-// (Matrix) => ([Matrix, Number])
+// (this) => ([Matrix, Number])
 Matrix.prototype.pivotize = function()
 ```
 
@@ -119,7 +131,7 @@ Get the pivot permutation matrix ```P``` and corresponding determinant ```sign``
 #### LU
 
 ```javascript
-// (Matrix) => ([Matrix, Matrix, [Matrix, Number]])
+// (this) => ([Matrix, Matrix, [Matrix, Number]])
 Matrix.prototype.lu = function()
 ```
 
@@ -128,7 +140,7 @@ Get the [LU factorization](http://en.wikipedia.org/wiki/LU_decomposition) of a m
 #### Inverse
 
 ```javascript
-// (Matrix) => (Matrix)
+// (this) => (Matrix)
 Matrix.prototype.inverse = function()
 ```
 
@@ -137,7 +149,7 @@ Get the [inverse](http://en.wikipedia.org/wiki/Invertible_matrix) of any inverti
 #### Diag
 
 ```javascript
-// (Matrix) => (Vector)
+// (this) => (Vector)
 Matrix.prototype.diag = function()
 ```
 
@@ -148,6 +160,8 @@ Get [matrix diagonal](http://en.wikipedia.org/wiki/Main_diagonal) as a ```Vector
 ```javascript
 // (Matrix, Matrix) => (Matrix)
 Matrix.augment = function(a, b)
+
+// (this, Matrix) => (this)
 Matrix.prototype.augment = function(matrix)
 ```
 
@@ -156,7 +170,7 @@ Create an [augmented matrix](http://en.wikipedia.org/wiki/Augmented_matrix).
 #### Trace
 
 ```javascript
-// (Matrix) => (Number)
+// (this) => (Number)
 Matrix.prototype.trace = function()
 ```
 
@@ -165,7 +179,7 @@ Get [matrix trace](http://en.wikipedia.org/wiki/Trace_(linear_algebra)) (the sum
 #### Determinant
 
 ```javascript
-// (Matrix) => (Number)
+// (this) => (Number)
 Matrix.prototype.determinant = function()
 ```
 
@@ -221,6 +235,8 @@ Create an `i x j` matrix containing random values between `0` and `1`. `type` is
 ```javascript
 // (Matrix, Matrix) => (Boolean)
 Matrix.equals = function(a, b)
+
+// (this, Matrix) => (Boolean)
 Matrix.prototype.equals = function(matrix)
 ```
 
@@ -229,7 +245,7 @@ Compare two matrices.
 #### Get
 
 ```javascript
-// (Matrix, Number, Number) => (Number)
+// (this, Number, Number) => (Number)
 Matrix.prototype.get = function(i, j)
 ```
 
@@ -238,7 +254,7 @@ Get element at row ```i```, column ```j```.
 #### Set
 
 ```javascript
-// (Matrix, Number, Number, Number) => (Matrix)
+// (this, Number, Number, Number) => (this)
 Matrix.prototype.set = function(i, j, value)
 ```
 
@@ -247,7 +263,7 @@ Set the value of an element at row ```i```, column ```j```.
 #### Swap
 
 ```javascript
-// (Matrix, Number, Number) => (Matrix)
+// (this, Number, Number) => (this)
 Matrix.prototype.swap = function(i, j)
 ```
 
@@ -256,7 +272,7 @@ Swaps the position of rows ```i``` and ```j```.
 #### Map
 
 ```javascript
-// (Matrix, Function) => (Matrix)
+// (this, Function) => (this)
 Matrix.prototype.map = function(callback)
 ```
 
@@ -265,7 +281,7 @@ Maps a function ```callback``` to all elements of the matrix.
 #### Each
 
 ```javascript
-// (Matrix, Function) => (Matrix)
+// (this, Function) => (this)
 Matrix.prototype.each = function(callback)
 ```
 
@@ -274,7 +290,7 @@ Calls ```callback(row, index)``` for each row in the matrix.
 #### toString
 
 ```javascript
-// (Matrix) => (String)
+// (this) => (String)
 Matrix.prototype.toString = function()
 ```
 
@@ -283,7 +299,7 @@ Convert matrix to string.
 #### toArray
 
 ```javascript
-// (Matrix) => (Array)
+// (this) => (Array)
 Matrix.prototype.toArray = function()
 ```
 
@@ -292,7 +308,7 @@ Convert matrix to array.
 #### toVector
 
 ```javascript
-// (Matrix) => (Array)
+// (this) => (Array)
 Matrix.prototype.toVector = function()
 ```
 
