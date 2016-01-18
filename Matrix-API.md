@@ -31,6 +31,7 @@ The following matrix operations and methods are implemented in `matrix.js`.
 * [`gauss`](#gauss)
 * [`pivotize`](#pivotize)
 * [`lu`](#lu)
+* [`plu`](#plu)
 * [`diag`](#diag)
 * [`augment`](#augment)
 * [`trace`](#trace)
@@ -131,11 +132,23 @@ Get the pivot permutation matrix ```P``` and corresponding determinant ```sign``
 #### lu
 
 ```javascript
-// (this) => ([Matrix, Matrix, [Matrix, Number]])
+// (this) => ([Matrix, Matrix, Int32Array])
 Matrix.prototype.lu = function()
 ```
 
-Get the [LU factorization](http://en.wikipedia.org/wiki/LU_decomposition) of a matrix in the form of the array  ```[L, U, P]```, where ```P``` is the return value of [```pivotize()```](#user-content-matrix_pivotize).
+Get the full [LU decomposition](http://en.wikipedia.org/wiki/LU_decomposition) of a matrix in the form of the array  ```[L, U, P]```, where ```P``` an `Int32Array` of the pivoted row indices.
+
+#### plu
+
+```javascript
+// (this) => ([Matrix, Int32Array])
+Matrix.plu = function(matrix)
+
+// (this) => ([this, Int32Array])
+Matrix.prototype.plu = function()
+```
+
+Get the [LU factorization](http://en.wikipedia.org/wiki/LU_decomposition) of a matrix in the form of the array  ```[LU, P]```, where ```P``` an `Int32Array` of the pivoted row indices and LU is the current matrix.
 
 #### inverse
 
