@@ -1,31 +1,56 @@
-From `4.0.0` all prototype methods that operate on vectors/matrices work **in-place** and returns `this` for function-chaining purposes, while all static methods return **a new instance**:
+[**Matrix**](https://github.com/mateogianolio/vectorious/wiki/Matrix-API)
+  * [`add`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#add)
+  * [`subtract`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#subtract)
+  * [`scale`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#scale)
+  * [`multiply`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#multiply)
+  * [`transpose`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#transpose)
+  * [`inverse`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#inverse)
+  * [`gauss`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#gauss)
+  * [`pivotize`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#pivotize)
+  * [`lu`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#lu)
+  * [`plu`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#plu)
+  * [`diag`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#diag)
+  * [`augment`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#augment)
+  * [`trace`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#trace)
+  * [`determinant`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#determinant)
+  * [`identity`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#identity)
+  * [`magic`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#magic)
+  * [`zeros`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#zeros)
+  * [`ones`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#ones)
+  * [`random`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#random)
+  * [`equals`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#equals)
+  * [`get`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#get)
+  * [`set`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#set)
+  * [`swap`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#swap)
+  * [`map`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#map)
+  * [`each`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#each)
+  * [`toString`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#tostring)
+  * [`toArray`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#toarray)
+  * [`toVector`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#tovector)
 
-```javascript
-var vectorious = require('vectorious');
+[**Vector**](https://github.com/mateogianolio/vectorious/wiki/Vector-API)
+  * [```add```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#add)
+  * [```subtract```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#subtract)
+  * [```scale```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#scale)
+  * [```normalize```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#normalize)
+  * [```dot```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#dot)
+  * [```magnitude```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#magnitude)
+  * [```angle```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#angle)
+  * [```project```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#project)
+  * [```zeros```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#zeros)
+  * [```ones```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#ones)
+  * [```range```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#range)
+  * [```equals```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#equals)
+  * [```get```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#get)
+  * [```min```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#min)
+  * [```max```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#max)
+  * [```set```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#set)
+  * [```combine```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#combine)
+  * [```push```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#push)
+  * [```map```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#map)
+  * [```each```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#each)
+  * [```toString```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#tostring)
+  * [```toArray```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#toarray)
 
-var a = new vectorious.Vector([1, 2, 3]),
-    b = new vectorious.Vector([4, 5, 6]);
-
-a.add(b);
-// a now contains [5, 7, 9] ([1, 2, 3] + [4, 5, 6])
-
-Vector.add(a, b);
-// returns new Vector instance containing [9, 12, 15] ([5, 7, 9] + [4, 5, 6])
-```
-
-Conversions between matrices and vectors (continuing from the above example):
-
-```javascript
-var A = new vectorious.Matrix(a);
-// returns a new 3 x 1 matrix containing [[5, 7, 9]]
-
-var B = new vectorious.Matrix(a, { shape: [1, 3] });
-// returns a new 1 x 3 matrix containing [[5, 7, 9]]
-
-A.toVector();
-// returns a new Vector containing [5, 7, 9]
-```
-
-### [Matrix API](https://github.com/mateogianolio/vectorious/wiki/Matrix-API)
-### [Vector API](https://github.com/mateogianolio/vectorious/wiki/Vector-API)
-### [Benchmarks](https://github.com/mateogianolio/vectorious/wiki/Benchmarks)
+  
+[**Benchmarks**](https://github.com/mateogianolio/vectorious/wiki/Benchmarks)
