@@ -40,6 +40,7 @@
   * [```zeros```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#zeros)
   * [```ones```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#ones)
   * [```range```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#range)
+  * [```random```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#random)
   * [```equals```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#equals)
   * [```get```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#get)
   * [```min```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#min)
