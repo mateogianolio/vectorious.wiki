@@ -26,6 +26,6 @@ A.toVector();
 // returns a new Vector containing [5, 7, 9]
 ```
 
-### [List of Matrix operations](https://github.com/mateogianolio/vectorious/wiki/Matrix-API)
-### [List of Vector operations](https://github.com/mateogianolio/vectorious/wiki/Vector-API)
+### [Matrix API](https://github.com/mateogianolio/vectorious/wiki/Matrix-API)
+### [Vector API](https://github.com/mateogianolio/vectorious/wiki/Vector-API)
 ### [Benchmarks](https://github.com/mateogianolio/vectorious/wiki/Benchmarks)
