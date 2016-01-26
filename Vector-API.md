@@ -29,6 +29,7 @@ The following vector operations and methods are implemented in ```vector.js```.
 * [```zeros```](#zeros)
 * [```ones```](#ones)
 * [```range```](#range)
+* [```random```](#random)
 * [```equals```](#equals)
 * [```get```](#get)
 * [```min```](#min)
