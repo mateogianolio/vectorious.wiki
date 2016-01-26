@@ -413,7 +413,7 @@ a.push(4);
 #### map
 
 ```javascript
-// (this, Function) => (this)
+// (this, Function) => (Vector)
 Vector.prototype.map = function(callback)
 ```
 
