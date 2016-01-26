@@ -3,19 +3,25 @@ A matrix is a two-dimensional representation of a vector stored in a one-dimensi
 You can create a matrix by passing a two-dimensional array to the `Matrix` constructor:
 
 ```javascript
-var matrix = new vectorious.Matrix([[1, 2], [3, 4]]);
-
-// or, with a typed array:
-matrix = new vectorious.Matrix(new Uint8Array([1, 2, 3, 4]), { shape: [2, 2] });
-// matrix type is now Uint8Array instead of Float64Array
+var matrix = new Matrix([[1, 2], [3, 4]]);
 ```
 
-You can also create a matrix with a `Vector`, as long as you supply the desired matrix shape as the second argument:
+or with a `TypedArray`:
 
 ```javascript
-var vector = new vectorious.Vector([1, 2, 3, 4]);
+var data = new Uint8Array([1, 2, 3, 4]),
+    shape = [2, 2];
+    
+var matrix = new Matrix(data, { shape: shape });
+// matrix type is now Uint8Array
+```
 
-matrix = new vectorious.Matrix(vector, { shape: [2, 2] });
+You can also create a matrix with a `Vector`, as long as you supply the desired matrix shape:
+
+```javascript
+var vector = new Vector([1, 2, 3, 4]),
+    shape = [2, 2];
+var matrix = new Matrix(vector, { shape: shape });
 ```
 
 The following matrix operations and methods are implemented in `matrix.js`.
@@ -63,6 +69,17 @@ Matrix.prototype.add = function(matrix)
 
 [Add](http://en.wikipedia.org/wiki/Matrix_addition) two matrices together.
 
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]),
+    b = new Matrix([[5, 6], [7, 8]]);
+
+Matrix.add(a, b);
+// [[6, 8], [10, 12]]
+
+a.add(b);
+// a := [[6, 8], [10, 12]]
+```
+
 #### subtract
 
 ```javascript
@@ -74,6 +91,17 @@ Matrix.prototype.subtract = function(matrix)
 ```
 
 Subtract two matrices.
+
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]),
+    b = new Matrix([[5, 6], [7, 8]]);
+
+Matrix.subtract(a, b);
+// [[-4, -4], [-4, -4]]
+
+a.subtract(b);
+// a := [[-4, -4], [-4, -4]]
+```
 
 #### scale
 
@@ -87,6 +115,16 @@ Matrix.prototype.scale = function(scalar)
 
 Multiply all elements in matrix with a [scalar](http://en.wikipedia.org/wiki/Matrix_multiplication#Scalar_multiplication).
 
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+Matrix.scale(a, 2);
+// [[2, 4], [6, 8]]
+
+a.scale(b);
+// a := [[2, 4], [6, 8]]
+```
+
 #### multiply
 
 ```javascript
@@ -98,6 +136,17 @@ Matrix.prototype.multiply = function(matrix)
 ```
 
 [Multiply](http://en.wikipedia.org/wiki/Matrix_multiplication#Matrix_product_.28two_matrices.29) two matrices together.
+
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]),
+    b = new Matrix([[5, 6], [7, 8]]);
+
+Matrix.multiply(a, b);
+// [[19, 22], [43, 50]]
+
+a.multiply(b);
+// a := [[19, 22], [43, 50]]
+```
 
 #### transpose
 
@@ -111,6 +160,16 @@ Matrix.prototype.transpose = function()
 
 [Transpose](http://en.wikipedia.org/wiki/Transpose) a matrix.
 
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+Matrix.transpose(a);
+// [[1, 3], [2, 4]]
+
+a.transpose();
+// a := [[1, 3], [2, 4]]
+```
+
 #### gauss
 
 ```javascript
@@ -119,6 +178,13 @@ Matrix.prototype.gauss = function()
 ```
 
 Convert a matrix to [reduced row echelon (RREF)](http://en.wikipedia.org/wiki/Row_echelon_form#Reduced_row_echelon_form) form using [Gauss-Jordan eliminiation](http://en.wikipedia.org/wiki/Gaussian_elimination).
+
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.gauss();
+// [[1, 0], [0, 1]]
+```
 
 #### pivotize
 
@@ -129,6 +195,8 @@ Matrix.prototype.pivotize = function()
 
 Get the pivot permutation matrix ```P``` and corresponding determinant ```sign``` in the form of the array ```[P, sign]``` (used in [LU factorization](http://en.wikipedia.org/wiki/LU_decomposition)).
 
+*Will be removed*
+
 #### lu
 
 ```javascript
@@ -137,6 +205,15 @@ Matrix.prototype.lu = function()
 ```
 
 Get the full [LU decomposition](http://en.wikipedia.org/wiki/LU_decomposition) of a matrix in the form of the array  ```[L, U, P]```, where ```P``` an `Int32Array` of the pivoted row indices.
+
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.lu();
+// L: [[1, 0], [0.333., 1]]
+// U: [[3, 4], [0, 0.666.]]
+// P: [1, 1]
+```
 
 #### plu
 
@@ -150,6 +227,14 @@ Matrix.prototype.plu = function()
 
 Get the [LU factorization](http://en.wikipedia.org/wiki/LU_decomposition) of a matrix in the form of the array  ```[LU, P]```, where ```P``` an `Int32Array` of the pivoted row indices and LU is the current matrix.
 
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.plu();
+// LU: [[3, 4], [0.333., 0.666.]]
+// P: [1, 1]
+```
+
 #### inverse
 
 ```javascript
@@ -159,6 +244,13 @@ Matrix.prototype.inverse = function()
 
 Get the [inverse](http://en.wikipedia.org/wiki/Invertible_matrix) of any invertible square matrix using [Gauss-Jordan elimination](http://en.wikipedia.org/wiki/Gaussian_elimination#Finding_the_inverse_of_a_matrix).
 
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.inverse();
+// [[-2, 1], [1.5, -0.5]]
+```
+
 #### diag
 
 ```javascript
@@ -167,6 +259,13 @@ Matrix.prototype.diag = function()
 ```
 
 Get [matrix diagonal](http://en.wikipedia.org/wiki/Main_diagonal) as a ```Vector```.
+
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.diag();
+// [1, 4]
+```
 
 #### augment
 
@@ -180,6 +279,17 @@ Matrix.prototype.augment = function(matrix)
 
 Create an [augmented matrix](http://en.wikipedia.org/wiki/Augmented_matrix).
 
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]),
+    b = new Matrix([[0], [0]]);
+
+Matrix.augment(a, b);
+// [[1, 2, 0], [3, 4, 0]]
+
+a.augment(b);
+// a := [[1, 2, 0], [3, 4, 0]]
+```
+
 #### trace
 
 ```javascript
@@ -188,6 +298,13 @@ Matrix.prototype.trace = function()
 ```
 
 Get [matrix trace](http://en.wikipedia.org/wiki/Trace_(linear_algebra)) (the sum of the diagonal).
+
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.trace();
+// 5
+```
 
 #### determinant
 
@@ -198,6 +315,13 @@ Matrix.prototype.determinant = function()
 
 Get [matrix determinant](http://en.wikipedia.org/wiki/Determinant) (*note:* inefficient for large matrices).
 
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.determinant();
+// -2
+```
+
 #### identity
 
 ```javascript
@@ -206,6 +330,11 @@ Matrix.identity = function(size, [type])
 ```
 
 Create a ```size x size``` [identity matrix](http://en.wikipedia.org/wiki/Identity_matrix). ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
+
+```javascript
+Matrix.identity(3);
+// [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+```
 
 #### magic
 
@@ -216,6 +345,11 @@ Matrix.magic = function(size, [type])
 
 Create a ```size x size``` [magic square matrix](http://en.wikipedia.org/wiki/Magic_square). ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
+```javascript
+Matrix.magic(3);
+// [[8, 1, 6], [3, 5, 7], [4, 9, 2]]
+```
+
 #### zeros
 
 ```javascript
@@ -224,6 +358,11 @@ Matrix.zeros = function(i, j, [type])
 ```
 
 Create an ```i x j``` matrix of zeros. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
+
+```javascript
+Matrix.zeros(2, 2);
+// [[0, 0], [0, 0]]
+```
 
 #### ones
 
@@ -234,6 +373,11 @@ Matrix.ones = function(i, j, [type])
 
 Create an ```i x j``` matrix of ones. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
+```javascript
+Matrix.ones(2, 2);
+// [[1, 1], [1, 1]]
+```
+
 #### random
 
 ```javascript
@@ -242,6 +386,11 @@ Matrix.random = function(i, j, [type])
 ```
 
 Create an `i x j` matrix containing random values between `0` and `1`. `type` is optional and specifies the type of `TypedArray` used in computations.
+
+```javascript
+Matrix.random(2, 2);
+// e.g. [[0.6343338065780699, 0.04757974110543728], [0.9861055898945779, 0.38244577031582594]]
+```
 
 #### equals
 
@@ -255,6 +404,15 @@ Matrix.prototype.equals = function(matrix)
 
 Compare two matrices.
 
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]),
+    b = new Matrix([[1, 2], [3, 4]]);
+
+Matrix.equals(a, b);
+a.equals(b);
+// true
+```
+
 #### get
 
 ```javascript
@@ -263,6 +421,22 @@ Matrix.prototype.get = function(i, j)
 ```
 
 Get element at row ```i```, column ```j```.
+
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.get(0, 0);
+// 1
+
+a.get(0, 1);
+// 2
+
+a.get(1, 0)
+// 3
+
+a.get(1, 1);
+// 4
+```
 
 #### set
 
@@ -273,6 +447,13 @@ Matrix.prototype.set = function(i, j, value)
 
 Set the value of an element at row ```i```, column ```j```.
 
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.set(1, 0, 10);
+// a := [[1, 2], [10, 4]]
+```
+
 #### swap
 
 ```javascript
@@ -281,6 +462,13 @@ Matrix.prototype.swap = function(i, j)
 ```
 
 Swaps the position of rows ```i``` and ```j```.
+
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.swap(0, 1);
+// a := [[3, 4], [1, 2]]
+```
 
 #### map
 
@@ -291,6 +479,13 @@ Matrix.prototype.map = function(callback)
 
 Maps a function ```callback``` to all elements of the matrix.
 
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.map(x => x / 2);
+// [[0.5, 1], [1.5, 2]]
+```
+
 #### each
 
 ```javascript
@@ -298,7 +493,17 @@ Maps a function ```callback``` to all elements of the matrix.
 Matrix.prototype.each = function(callback)
 ```
 
-Calls ```callback(row, index)``` for each row in the matrix.
+Calls ```callback(value, i, j)``` for each element in the matrix.
+
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.each((x, i, j) => console.log(x, i, j));
+// 1 0 0
+// 2 0 1
+// 3 1 0
+// 4 1 1
+```
 
 #### toString
 
@@ -309,6 +514,13 @@ Matrix.prototype.toString = function()
 
 Convert matrix to string.
 
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.toString();
+// '[[1,2], \n[3,4]]'
+```
+
 #### toArray
 
 ```javascript
@@ -318,6 +530,13 @@ Matrix.prototype.toArray = function()
 
 Convert matrix to array.
 
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a = a.toArray();
+// a instanceof Array === true
+```
+
 #### toVector
 
 ```javascript
@@ -326,3 +545,10 @@ Matrix.prototype.toVector = function()
 ```
 
 Convert matrix to `Vector`.
+
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a = a.toVector();
+// a instanceof Vector === true
+```
