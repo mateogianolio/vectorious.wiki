@@ -21,6 +21,7 @@ You can also create a matrix with a `Vector`, as long as you supply the desired 
 ```javascript
 var vector = new Vector([1, 2, 3, 4]),
     shape = [2, 2];
+
 var matrix = new Matrix(vector, { shape: shape });
 ```
 
