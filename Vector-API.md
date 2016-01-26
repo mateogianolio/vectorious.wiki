@@ -16,7 +16,7 @@ var vector = new Vector(data);
 
 The following vector operations and methods are implemented in ```vector.js```.
 
-### List of operations
+### List of methods
 
 * [```add```](#add)
 * [```subtract```](#subtract)
