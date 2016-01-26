@@ -3,10 +3,14 @@ A vector is a one-dimensional representation of data, analogous to an array. Und
 A `Vector` can be created with a regular array:
 
 ```javascript
-var vector = new vectorious.Vector([1, 2, 3, 4]);
+var vector = new Vector([1, 2, 3, 4]);
+```
 
-// or, with a typed array:
-vector = new vectorious.Vector(new Uint8Array([1, 2, 3, 4]));
+or with a `TypedArray`:
+
+```javascript
+var data = new Uint8Array([1, 2, 3]);
+var vector = new Vector(data);
 // vector is now of type Uint8Array
 ```
 
@@ -49,6 +53,17 @@ Vector.prototype.add = function(vector)
 
 Add two vectors together.
 
+```javascript
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
+
+Vector.add(a, b);
+// [5, 7, 9]
+
+a.add(b);
+// a := [5, 7, 9]
+```
+
 #### subtract
 
 ```javascript
@@ -60,6 +75,17 @@ Vector.prototype.subtract = function(vector)
 ```
 
 Subtract two vectors.
+
+```javascript
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
+
+Vector.subtract(a, b);
+// [-3, -3, -3]
+
+a.subtract(b);
+// a := [-3, -3, -3]
+```
 
 #### scale
 
@@ -73,6 +99,16 @@ Vector.prototype.scale = function(scalar)
 
 Multiply a vector by a [scalar](http://en.wikipedia.org/wiki/Scalar_multiplication).
 
+```javascript
+var a = new Vector([1, 2, 3]);
+
+Vector.scale(a, 2);
+// [2, 4, 6]
+
+a.scale(2);
+// a := [2, 4, 6]
+```
+
 #### normalize
 
 ```javascript
@@ -85,6 +121,16 @@ Vector.prototype.normalize = function()
 
 [Normalize](http://en.wikipedia.org/wiki/Unit_vector) a vector.
 
+```javascript
+var a = new Vector([1, 2, 3]);
+
+Vector.normalize();
+// [0.2672612419124244, 0.5345224838248488, 0.8017837257372732]
+
+a.normalize();
+// a := [0.2672612419124244, 0.5345224838248488, 0.8017837257372732]
+```
+
 #### dot
 
 ```javascript
@@ -95,7 +141,16 @@ Vector.dot = function(a, b)
 Vector.prototype.dot = function(vector)
 ```
 
-Get [dot product](http://en.wikipedia.org/wiki/Dot_product) of two vectors.
+Get the [dot product](http://en.wikipedia.org/wiki/Dot_product) of two vectors.
+
+```javascript
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
+
+Vector.dot(a, b);
+a.dot(b);
+// 32
+```
 
 #### magnitude
 
@@ -105,6 +160,13 @@ Vector.prototype.magnitude = function()
 ```
 
 Get [magnitude (norm)](http://en.wikipedia.org/wiki/Norm_(mathematics)#Euclidean_norm) of vector.
+
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a.magnitude();
+// 3.7416573867739413
+```
 
 #### angle
 
@@ -118,6 +180,15 @@ Vector.prototype.angle = function(vector)
 
 Get the angle (in radians) between two vectors.
 
+```javascript
+var a = new Vector([0, 1]),
+    b = new Vector([1, 0]);
+
+Vector.angle(a, b);
+a.angle(b);
+// 1.5707963267948966 (π/2)
+```
+
 #### project
 
 ```javascript
@@ -130,6 +201,17 @@ Vector.prototype.project = function(vector)
 
 [Project](http://en.wikipedia.org/wiki/Vector_projection) a vector onto another vector.
 
+```javascript
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
+
+Vector.project(a, b);
+// [1.6623376623376624, 2.077922077922078, 2.4935064935064934]
+
+a.project(b);
+// b := [1.6623376623376624, 2.077922077922078, 2.4935064935064934]
+```
+
 #### zeros
 
 ```javascript
@@ -138,6 +220,11 @@ Vector.zeros = function(count, [type])
 ```
 
 Create a vector of ```count``` zeros. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
+
+```javascript
+Vector.zeros(5);
+// [0, 0, 0, 0, 0]
+```
 
 #### ones
 
@@ -148,6 +235,11 @@ Vector.ones = function(count, [type])
 
 Create a vector of ```count``` ones. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
+```javascript
+Vector.ones(5);
+// [1, 1, 1, 1, 1]
+```
+
 #### range
 
 ```javascript
@@ -157,6 +249,20 @@ Vector.range = function(start, [step], end, [type])
 
 Create a vector containing the range from ```start``` to ```end``` in steps of ```step``` (optional). ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
+```javascript
+Vector.range(0, 5);
+// [0, 1, 2, 3, 4]
+
+Vector.range(0, 0.5, 2);
+// [0, 0.5, 1, 1.5]
+
+Vector.range(5, 0);
+// [5, 4, 3, 2, 1]
+
+Vector.range(2, 0.5, 0);
+// [2, 1.5, 1, 0.5]
+```
+
 #### random
 
 ```javascript
@@ -165,6 +271,11 @@ Vector.random = function(count, [type])
 ```
 
 Create a vector of `count` elements containing pseudo-random values between `0` and `1`. `type` is optional and specifies the type of `TypedArray` used in computations.
+
+```javascript
+Vector.random(3);
+// e.g. [0.9449769428465515, 0.07831531320698559, 0.15513482666574419]
+```
 
 #### equals
 
@@ -178,6 +289,21 @@ Vector.prototype.equals = function(vector)
 
 Compare two vectors.
 
+```javascript
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
+
+Vector.equals(a, b);
+a.equals(b);
+// false
+
+b = new Vector([1, 2, 3]);
+
+Vector.equals(a, b);
+a.equals(b);
+// true
+```
+
 #### get
 
 ```javascript
@@ -186,6 +312,16 @@ Vector.prototype.get = function(index)
 ```
 
 Get value of an element at ```index```.
+
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a.get(1);
+// 2
+
+a.get(2);
+// 3
+```
 
 #### min
 
@@ -196,6 +332,13 @@ Vector.prototype.min = function()
 
 Get the minimum value of a vector.
 
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a.min();
+// 1
+```
+
 #### max
 
 ```javascript
@@ -205,6 +348,13 @@ Vector.prototype.max = function()
 
 Get the maximum value of a vector.
 
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a.max();
+// 3
+```
+
 #### set
 
 ```javascript
@@ -213,6 +363,13 @@ Vector.prototype.set = function(index, value)
 ```
 
 Set value of an element at ```index```.
+
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a.set(0, 10);
+// a := [10, 2, 3]
+```
 
 #### combine
 
@@ -226,6 +383,17 @@ Vector.prototype.combine = function(vector)
 
 Combines two vectors.
 
+```javascript
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
+
+Vector.combine(a, b)
+// [1, 2, 3, 4, 5, 6]
+
+a.combine(b);
+// a := [1, 2, 3, 4, 5, 6]
+```
+
 #### push
 
 ```javascript
@@ -235,6 +403,13 @@ Vector.prototype.push = function(value)
 
 Pushes ```value``` into the vector.
 
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a.push(4);
+// a := [1, 2, 3, 4]
+```
+
 #### map
 
 ```javascript
@@ -242,7 +417,14 @@ Pushes ```value``` into the vector.
 Vector.prototype.map = function(callback)
 ```
 
-Maps a function ```callback``` to all elements of the vector.
+Maps a function ```callback(value, index)``` to all elements of the vector.
+
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a.map(x => x / 2);
+// [0.5, 1, 1.5]
+```
 
 #### each
 
@@ -253,6 +435,15 @@ Vector.prototype.each = function(callback)
 
 Calls ```callback(value, index)``` for each element in the vector.
 
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a.each(x => console.log(x));
+// 1
+// 2
+// 3
+```
+
 #### toString
 
 ```javascript
@@ -262,6 +453,13 @@ Vector.prototype.toString = function()
 
 Convert vector to string.
 
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a.toString();
+// '[1, 2, 3]'
+```
+
 #### toArray
 
 ```javascript
@@ -270,3 +468,10 @@ Vector.prototype.toArray = function()
 ```
 
 Convert vector to array.
+
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a = a.toArray();
+// a instanceof Array === true
+```
