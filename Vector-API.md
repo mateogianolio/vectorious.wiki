@@ -3,7 +3,7 @@ A vector is a one-dimensional representation of data, analogous to an array. Und
 A `Vector` can be created with a regular array:
 
 ```javascript
-var vector = new Vector([1, 2, 3, 4]);
+var vector = new Vector([1, 2, 3]);
 ```
 
 or with a `TypedArray`:
