@@ -27,7 +27,7 @@ var matrix = new Matrix(vector, { shape: shape });
 
 The following matrix operations and methods are implemented in `matrix.js`.
 
-### API
+### Function list
 
 * [`add`](#add)
 * [`subtract`](#subtract)
