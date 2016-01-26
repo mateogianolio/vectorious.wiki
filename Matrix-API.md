@@ -474,7 +474,7 @@ a.swap(0, 1);
 #### map
 
 ```javascript
-// (this, Function) => (this)
+// (this, Function) => (Matrix)
 Matrix.prototype.map = function(callback)
 ```
 
