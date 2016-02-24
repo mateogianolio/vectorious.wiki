@@ -14,6 +14,14 @@ var vector = new Vector(data);
 // vector is now of type Uint8Array
 ```
 
+or with a `Matrix`:
+
+```javascript
+var matrix = new Matrix([[1], [2], [3]]);
+var vector = new Vector(matrix);
+// vector is now a two-dimensional representation of the matrix
+```
+
 The following vector operations and methods are implemented in ```vector.js```.
 
 ### List of methods
