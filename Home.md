@@ -9,6 +9,8 @@
   * [`pivotize`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#pivotize)
   * [`lu`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#lu)
   * [`plu`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#plu)
+  * [`lusolve`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#lusolve)
+  * [`solve`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#solve)
   * [`diag`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#diag)
   * [`augment`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#augment)
   * [`trace`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#trace)
