@@ -39,6 +39,8 @@ The following matrix operations and methods are implemented in `matrix.js`.
 * [`pivotize`](#pivotize)
 * [`lu`](#lu)
 * [`plu`](#plu)
+* [`lusolve`](#lusolve)
+* [`solve`](#solve)
 * [`diag`](#diag)
 * [`augment`](#augment)
 * [`trace`](#trace)
@@ -187,17 +189,6 @@ a.gauss();
 // [[1, 0], [0, 1]]
 ```
 
-#### pivotize
-
-```javascript
-// (this) => ([Matrix, Number])
-Matrix.prototype.pivotize = function()
-```
-
-Get the pivot permutation matrix ```P``` and corresponding determinant ```sign``` in the form of the array ```[P, sign]``` (used in [LU factorization](http://en.wikipedia.org/wiki/LU_decomposition)).
-
-*Will be removed*
-
 #### lu
 
 ```javascript
@@ -234,6 +225,44 @@ var a = new Matrix([[1, 2], [3, 4]]);
 a.plu();
 // LU: [[3, 4], [0.333., 0.666.]]
 // P: [1, 1]
+```
+
+#### lusolve
+
+```javascript
+// (this, Matrix, Int32Array) => (Matrix)
+Matrix.prototype.lusolve = function(rhs, ipiv)
+```
+
+Solves an LU factorized matrix `this` with the supplied right hand side(s) `rhs`.
+
+```javascript
+var a = new Matrix([[1, 3, 5], [2, 4, 7], [1, 1, 0]]),
+    rhs = new Matrix([[1], [3], [5]]);
+
+var plu = a.plu(),
+    lu = plu[0],
+    ipiv = plu[1];
+
+lu.lusolve(rhs, ipiv);
+// rhs: [[3.25], [1.75], [-1.5]]
+```
+
+#### solve
+
+```javascript
+// (this, Matrix) => (Matrix)
+Matrix.prototype.solve = function(rhs)
+```
+
+Solves `AX = B` using LU factorization, where `A` is the current matrix `this` and `B` is a Vector/Matrix containing the right hand side(s) `rhs` of the equation.
+
+```javascript
+var a = new Matrix([[1, 3, 5], [2, 4, 7], [1, 1, 0]]),
+    rhs = new Matrix([[1], [3], [5]]);
+
+a.solve(rhs);
+// [[3.25], [1.75], [-1.5]]
 ```
 
 #### inverse
