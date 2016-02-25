@@ -12,3 +12,7 @@ This means that if no local version of BLAS is found (which leads to the **nBLAS
 * **Vector magnitude** with [`?nrm2`](https://software.intel.com/node/ea1df8e7-fc12-4a82-a804-b62956334c40#EA1DF8E7-FC12-4A82-A804-B62956334C40)
 * **Vector maximum** with [`i?amax`](https://software.intel.com/node/c43c2490-109a-4a3b-8c5c-e8b67224bc03#C43C2490-109A-4A3B-8C5C-E8B67224BC03)
 * **Matrix multiplication** with [`?gemm`](https://software.intel.com/node/90eaa001-d4c8-4211-9ea0-b62f5ade9cf0#90EAA001-D4C8-4211-9EA0-B62F5ADE9CF0)
+
+In addition to the default optimizations, **nBLAS** is exposed as `vectorious.BLAS` and can be used as `examples/blas.js` shows.
+
+See [nBLAS](https://github.com/mateogianolio/nblas) for more information.
