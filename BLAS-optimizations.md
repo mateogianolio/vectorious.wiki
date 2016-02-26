@@ -1,10 +1,7 @@
-In Vectorious, BLAS optimizations are performed under-the-hood,
-silently introduced through function overloading.
-
-This means that if no local version of BLAS is found (which leads to the **nBLAS** build failing), the library will 
+If no local version of BLAS is found, the library will 
  automatically fall back to the javascript implementation.
 
-### Default optimizations
+### Default
 
 * **Addition** with [`?axpy`](https://software.intel.com/node/e25d8e10-0440-4827-bc58-bc71128ea6ee#E25D8E10-0440-4827-BC58-BC71128EA6EE)
 * **Scaling** with [`?scal`](https://software.intel.com/node/7269dcfe-7235-4690-a69e-d08712d8fc44#7269DCFE-7235-4690-A69E-D08712D8FC44)
