@@ -58,7 +58,6 @@ The following matrix operations and methods are implemented in `matrix.js`.
 * [`each`](#each)
 * [`toString`](#tostring)
 * [`toArray`](#toarray)
-* [`toVector`](#tovector)
 
 #### add
 
@@ -567,20 +566,4 @@ var a = new Matrix([[1, 2], [3, 4]]);
 
 a = a.toArray();
 // a instanceof Array === true
-```
-
-#### toVector
-
-```javascript
-// (this) => (Array)
-Matrix.prototype.toVector = function()
-```
-
-Convert matrix to `Vector`.
-
-```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
-
-a = a.toVector();
-// a instanceof Vector === true
 ```
