@@ -154,10 +154,8 @@ a.multiply(b);
 #### transpose
 
 ```javascript
-// (Matrix) => (Matrix)
-Matrix.transpose = function()
-
-// (this) => (this)
+// (this) => (Matrix)
+Matrix.prototype.T = get function ()
 Matrix.prototype.transpose = function()
 ```
 
@@ -166,11 +164,11 @@ Matrix.prototype.transpose = function()
 ```javascript
 var a = new Matrix([[1, 2], [3, 4]]);
 
-Matrix.transpose(a);
+a.transpose()
 // [[1, 3], [2, 4]]
 
-a.transpose();
-// a := [[1, 3], [2, 4]]
+a.T;
+// [[1, 3], [2, 4]]
 ```
 
 #### gauss
@@ -412,14 +410,18 @@ Matrix.ones(2, 2);
 
 ```javascript
 // (Number, Number) => (Matrix)
-Matrix.random = function(i, j, [type])
+Matrix.random = function(i, j, [deviation], [mean], [type])
 ```
 
-Create an `i x j` matrix containing random values between `0` and `1`. `type` is optional and specifies the type of `TypedArray` used in computations.
+Create an `i x j` matrix containing according to a normal distribution of standard
+`deviation` and `mean`. `type` is optional and specifies the type of `TypedArray` used in computations.
 
 ```javascript
 Matrix.random(2, 2);
 // e.g. [[0.6343338065780699, 0.04757974110543728], [0.9861055898945779, 0.38244577031582594]]
+
+Matrix.random(2, 2, 4, -4);
+// e.g. [[-2.9426519656553864, -3.7901507886126637], [-0.3142812643200159, -3.3312301049008965]]
 ```
 
 #### equals
