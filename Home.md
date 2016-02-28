@@ -28,7 +28,6 @@
 [`each`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#each)
 [`toString`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#tostring)
 [`toArray`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#toarray)
-[`toVector`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#tovector)
 
 [**Vector**](https://github.com/mateogianolio/vectorious/wiki/Vector-API)
 [```add```](https://github.com/mateogianolio/vectorious/wiki/Vector-API#add)
