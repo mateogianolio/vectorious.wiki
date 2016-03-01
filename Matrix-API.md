@@ -1,460 +1,320 @@
-A matrix is a two-dimensional representation of a vector stored in a one-dimensional array. For performance reasons the data is stored by default in a `Float64Array`.
+A vector is a one-dimensional representation of data, analogous to an array. Under the hood it is by default represented by a `Float64Array`.
 
-You can create a matrix by passing a two-dimensional array to the `Matrix` constructor:
+A `Vector` can be created with a regular array:
 
 ```javascript
-var matrix = new Matrix([[1, 2], [3, 4]]);
+var vector = new Vector([1, 2, 3]);
 ```
 
 or with a `TypedArray`:
 
 ```javascript
-var data = new Uint8Array([1, 2, 3, 4]),
-    shape = [2, 2];
-    
-var matrix = new Matrix(data, { shape: shape });
-// matrix type is now Uint8Array
+var data = new Uint8Array([1, 2, 3]);
+var vector = new Vector(data);
+// vector is now of type Uint8Array
 ```
 
-You can also create a matrix with a `Vector`, as long as you supply the desired matrix shape:
+or with a `Matrix`:
 
 ```javascript
-var vector = new Vector([1, 2, 3, 4]),
-    shape = [2, 2];
-
-var matrix = new Matrix(vector, { shape: shape });
+var matrix = new Matrix([[1], [2], [3]]);
+var vector = new Vector(matrix);
+// vector is now a two-dimensional representation of the matrix
 ```
 
-The following matrix operations and methods are implemented in `matrix.js`.
+The following vector operations and methods are implemented in ```vector.js```.
 
-### List of Methods
+### List of methods
 
-* [`add`](#add)
-* [`subtract`](#subtract)
-* [`scale`](#scale)
-* [`product`](#product)
-* [`multiply`](#multiply)
-* [`transpose`](#transpose)
-* [`inverse`](#inverse)
-* [`gauss`](#gauss)
-* [`pivotize`](#pivotize)
-* [`lu`](#lu)
-* [`plu`](#plu)
-* [`lusolve`](#lusolve)
-* [`solve`](#solve)
-* [`diag`](#diag)
-* [`augment`](#augment)
-* [`trace`](#trace)
-* [`determinant`](#determinant)
-* [`identity`](#identity)
-* [`magic`](#magic)
-* [`zeros`](#zeros)
-* [`ones`](#ones)
-* [`random`](#random)
-* [`equals`](#equals)
-* [`get`](#get)
-* [`set`](#set)
-* [`swap`](#swap)
-* [`map`](#map)
-* [`each`](#each)
-* [`reduce`](#reduce)
-* [`toString`](#tostring)
-* [`toArray`](#toarray)
+* [```add```](#add)
+* [```subtract```](#subtract)
+* [```scale```](#scale)
+* [```normalize```](#normalize)
+* [```dot```](#dot)
+* [```magnitude```](#magnitude)
+* [```angle```](#angle)
+* [```project```](#project)
+* [```zeros```](#zeros)
+* [```ones```](#ones)
+* [```range```](#range)
+* [```random```](#random)
+* [```equals```](#equals)
+* [```get```](#get)
+* [```min```](#min)
+* [```max```](#max)
+* [```set```](#set)
+* [```combine```](#combine)
+* [```push```](#push)
+* [```map```](#map)
+* [```each```](#each)
+* [```reduce```](#reduce)
+* [```toString```](#tostring)
+* [```toArray```](#toarray)
 
 #### add
 
 ```javascript
-// (Matrix, Matrix) => (Matrix)
-Matrix.add = function(a, b)
+// (Vector, Vector) => (Vector)
+Vector.add = function(a, b)
 
-// (this, Matrix) => (this)
-Matrix.prototype.add = function(matrix)
+// (this, Vector) => (this)
+Vector.prototype.add = function(vector)
 ```
 
-[Add](http://en.wikipedia.org/wiki/Matrix_addition) two matrices together.
+Add two vectors together.
 
 ```javascript
-var a = new Matrix([[1, 2], [3, 4]]),
-    b = new Matrix([[5, 6], [7, 8]]);
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
 
-Matrix.add(a, b);
-// [[6, 8], [10, 12]]
+Vector.add(a, b);
+// [5, 7, 9]
 
 a.add(b);
-// a := [[6, 8], [10, 12]]
+// a := [5, 7, 9]
 ```
 
 #### subtract
 
 ```javascript
-// (Matrix, Matrix) => (Matrix)
-Matrix.subtract = function(a, b)
+// (Vector, Vector) => (Vector)
+Vector.subtract = function(a, b)
 
-// (this, Matrix) => (this)
-Matrix.prototype.subtract = function(matrix)
+// (this, Vector) => (this)
+Vector.prototype.subtract = function(vector)
 ```
 
-Subtract two matrices.
+Subtract two vectors.
 
 ```javascript
-var a = new Matrix([[1, 2], [3, 4]]),
-    b = new Matrix([[5, 6], [7, 8]]);
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
 
-Matrix.subtract(a, b);
-// [[-4, -4], [-4, -4]]
+Vector.subtract(a, b);
+// [-3, -3, -3]
 
 a.subtract(b);
-// a := [[-4, -4], [-4, -4]]
+// a := [-3, -3, -3]
 ```
 
 #### scale
 
 ```javascript
-// (Matrix, Number) => (Matrix)
-Matrix.scale = function(a, scalar)
+// (Vector, Number) => (Vector)
+Vector.scale = function(vector, scalar)
 
-// (this, Number) => (this)
-Matrix.prototype.scale = function(scalar)
+// (this, Vector) => (this)
+Vector.prototype.scale = function(scalar)
 ```
 
-Multiply all elements in matrix with a [scalar](http://en.wikipedia.org/wiki/Matrix_multiplication#Scalar_multiplication).
-
-#### product
+Multiply a vector by a [scalar](http://en.wikipedia.org/wiki/Scalar_multiplication).
 
 ```javascript
-// (Matrix, Matrix) => (Matrix)
-Matrix.product = function(a, b)
+var a = new Vector([1, 2, 3]);
 
-// (this, Matrix) => (this)
-Matrix.prototype.product = function(matrix)
+Vector.scale(a, 2);
+// [2, 4, 6]
+
+a.scale(2);
+// a := [2, 4, 6]
 ```
 
-Gets the [Hadamard product](https://en.wikipedia.org/wiki/Hadamard_product_(matrices)) (element-wise multiplication) of two matrices.
+#### normalize
 
 ```javascript
-var a = new Matrix([[1, 2], [3, 4]]),
-    b = new Matrix([[5, 6], [7, 8]]);
+// (Vector) => (Vector)
+Vector.normalize = function()
 
-Matrix.product(a, b);
-// [[5, 12], [21, 32]]
-
-a.product(b);
-// a := [[5, 12], [21, 32]]
+// (this) => (this)
+Vector.prototype.normalize = function()
 ```
 
-#### multiply
+[Normalize](http://en.wikipedia.org/wiki/Unit_vector) a vector.
 
 ```javascript
-// (Matrix, Matrix) => (Matrix)
-Matrix.multiply = function(a, b)
+var a = new Vector([1, 2, 3]);
 
-// (this, Matrix) => (Matrix)
-Matrix.prototype.multiply = function(matrix)
+Vector.normalize();
+// [0.2672612419124244, 0.5345224838248488, 0.8017837257372732]
+
+a.normalize();
+// a := [0.2672612419124244, 0.5345224838248488, 0.8017837257372732]
 ```
 
-[Multiply](http://en.wikipedia.org/wiki/Matrix_multiplication#Matrix_product_.28two_matrices.29) two matrices together.
+#### dot
 
 ```javascript
-var a = new Matrix([[1, 2], [3, 4]]),
-    b = new Matrix([[5, 6], [7, 8]]);
+// (Vector, Vector) => (Number)
+Vector.dot = function(a, b)
 
-Matrix.multiply(a, b);
-// [[19, 22], [43, 50]]
-
-a.multiply(b);
-// a := [[19, 22], [43, 50]]
+// (this, Vector) => (Number)
+Vector.prototype.dot = function(vector)
 ```
 
-#### transpose
+Get the [dot product](http://en.wikipedia.org/wiki/Dot_product) of two vectors.
 
 ```javascript
-// (this) => (Matrix)
-Matrix.prototype.T = get function ()
-Matrix.prototype.transpose = function()
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
+
+Vector.dot(a, b);
+a.dot(b);
+// 32
 ```
 
-[Transpose](http://en.wikipedia.org/wiki/Transpose) a matrix.
-
-```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
-
-a.transpose()
-// [[1, 3], [2, 4]]
-
-a.T;
-// [[1, 3], [2, 4]]
-```
-
-#### gauss
-
-```javascript
-// (this) => (Matrix)
-Matrix.prototype.gauss = function()
-```
-
-Convert a matrix to [reduced row echelon (RREF)](http://en.wikipedia.org/wiki/Row_echelon_form#Reduced_row_echelon_form) form using [Gauss-Jordan eliminiation](http://en.wikipedia.org/wiki/Gaussian_elimination).
-
-```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
-
-a.gauss();
-// [[1, 0], [0, 1]]
-```
-
-#### lu
-
-```javascript
-// (this) => ([Matrix, Matrix, Int32Array])
-Matrix.prototype.lu = function()
-```
-
-Get the full [LU decomposition](http://en.wikipedia.org/wiki/LU_decomposition) of a matrix in the form of the array  ```[L, U, P]```, where ```P``` an `Int32Array` of the pivoted row indices.
-
-```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
-
-a.lu();
-// L: [[1, 0], [0.333., 1]]
-// U: [[3, 4], [0, 0.666.]]
-// P: [1, 1]
-```
-
-#### plu
-
-```javascript
-// (this) => ([Matrix, Int32Array])
-Matrix.plu = function(matrix)
-
-// (this) => ([this, Int32Array])
-Matrix.prototype.plu = function()
-```
-
-Get the [LU factorization](http://en.wikipedia.org/wiki/LU_decomposition) of a matrix in the form of the array  ```[LU, P]```, where ```P``` an `Int32Array` of the pivoted row indices and LU is the current matrix.
-
-```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
-
-a.plu();
-// LU: [[3, 4], [0.333., 0.666.]]
-// P: [1, 1]
-```
-
-#### lusolve
-
-```javascript
-// (this, Matrix, Int32Array) => (Matrix)
-Matrix.prototype.lusolve = function(rhs, ipiv)
-```
-
-Solves an LU factorized matrix `this` with the supplied right hand side(s) `rhs`.
-
-```javascript
-var a = new Matrix([[1, 3, 5], [2, 4, 7], [1, 1, 0]]),
-    rhs = new Matrix([[1], [3], [5]]);
-
-var plu = a.plu(),
-    lu = plu[0],
-    ipiv = plu[1];
-
-lu.lusolve(rhs, ipiv);
-// rhs: [[3.25], [1.75], [-1.5]]
-```
-
-#### solve
-
-```javascript
-// (this, Matrix) => (Matrix)
-Matrix.prototype.solve = function(rhs)
-```
-
-Solves `AX = B` using LU factorization, where `A` is the current matrix `this` and `B` is a Vector/Matrix containing the right hand side(s) `rhs` of the equation.
-
-```javascript
-var a = new Matrix([[1, 3, 5], [2, 4, 7], [1, 1, 0]]),
-    rhs = new Matrix([[1], [3], [5]]);
-
-a.solve(rhs);
-// [[3.25], [1.75], [-1.5]]
-```
-
-#### inverse
-
-```javascript
-// (this) => (Matrix)
-Matrix.prototype.inverse = function()
-```
-
-Get the [inverse](http://en.wikipedia.org/wiki/Invertible_matrix) of any invertible square matrix using [Gauss-Jordan elimination](http://en.wikipedia.org/wiki/Gaussian_elimination#Finding_the_inverse_of_a_matrix).
-
-```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
-
-a.inverse();
-// [[-2, 1], [1.5, -0.5]]
-```
-
-#### diag
-
-```javascript
-// (this) => (Vector)
-Matrix.prototype.diag = function()
-```
-
-Get [matrix diagonal](http://en.wikipedia.org/wiki/Main_diagonal) as a ```Vector```.
-
-```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
-
-a.diag();
-// [1, 4]
-```
-
-#### augment
-
-```javascript
-// (Matrix, Matrix) => (Matrix)
-Matrix.augment = function(a, b)
-
-// (this, Matrix) => (this)
-Matrix.prototype.augment = function(matrix)
-```
-
-Create an [augmented matrix](http://en.wikipedia.org/wiki/Augmented_matrix).
-
-```javascript
-var a = new Matrix([[1, 2], [3, 4]]),
-    b = new Matrix([[0], [0]]);
-
-Matrix.augment(a, b);
-// [[1, 2, 0], [3, 4, 0]]
-
-a.augment(b);
-// a := [[1, 2, 0], [3, 4, 0]]
-```
-
-#### trace
+#### magnitude
 
 ```javascript
 // (this) => (Number)
-Matrix.prototype.trace = function()
+Vector.prototype.magnitude = function()
 ```
 
-Get [matrix trace](http://en.wikipedia.org/wiki/Trace_(linear_algebra)) (the sum of the diagonal).
+Get [magnitude (norm)](http://en.wikipedia.org/wiki/Norm_(mathematics)#Euclidean_norm) of vector.
 
 ```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
+var a = new Vector([1, 2, 3]);
 
-a.trace();
-// 5
+a.magnitude();
+// 3.7416573867739413
 ```
 
-#### determinant
+#### angle
 
 ```javascript
-// (this) => (Number)
-Matrix.prototype.determinant = function()
+// (Vector, Vector) => (Angle)
+Vector.angle = function(a, b)
+
+// (this, Vector) => (Angle)
+Vector.prototype.angle = function(vector)
 ```
 
-Get [matrix determinant](http://en.wikipedia.org/wiki/Determinant) (*note:* inefficient for large matrices).
+Get the angle (in radians) between two vectors.
 
 ```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
+var a = new Vector([0, 1]),
+    b = new Vector([1, 0]);
 
-a.determinant();
-// -2
+Vector.angle(a, b);
+a.angle(b);
+// 1.5707963267948966 (π/2)
 ```
 
-#### identity
+#### project
 
 ```javascript
-// (Number) => (Matrix)
-Matrix.identity = function(size, [type])
+// (Vector, Vector) => (Vector)
+Vector.project = function(a, b)
+
+// (this, Vector) => (Vector)
+Vector.prototype.project = function(vector)
 ```
 
-Create a ```size x size``` [identity matrix](http://en.wikipedia.org/wiki/Identity_matrix). ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
+[Project](http://en.wikipedia.org/wiki/Vector_projection) a vector onto another vector.
 
 ```javascript
-Matrix.identity(3);
-// [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
-```
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
 
-#### magic
+Vector.project(a, b);
+// [1.6623376623376624, 2.077922077922078, 2.4935064935064934]
 
-```javascript
-// (Number) => (Matrix)
-Matrix.magic = function(size, [type])
-```
-
-Create a ```size x size``` [magic square matrix](http://en.wikipedia.org/wiki/Magic_square). ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
-
-```javascript
-Matrix.magic(3);
-// [[8, 1, 6], [3, 5, 7], [4, 9, 2]]
+a.project(b);
+// b := [1.6623376623376624, 2.077922077922078, 2.4935064935064934]
 ```
 
 #### zeros
 
 ```javascript
-// (Number, Number) => (Matrix)
-Matrix.zeros = function(i, j, [type])
+// (Number) => (Vector)
+Vector.zeros = function(count, [type])
 ```
 
-Create an ```i x j``` matrix of zeros. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
+Create a vector of ```count``` zeros. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
 ```javascript
-Matrix.zeros(2, 2);
-// [[0, 0], [0, 0]]
+Vector.zeros(5);
+// [0, 0, 0, 0, 0]
 ```
 
 #### ones
 
 ```javascript
-// (Number, Number) => (Matrix)
-Matrix.ones = function(i, j, [type])
+// (Number) => (Vector)
+Vector.ones = function(count, [type])
 ```
 
-Create an ```i x j``` matrix of ones. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
+Create a vector of ```count``` ones. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
 
 ```javascript
-Matrix.ones(2, 2);
-// [[1, 1], [1, 1]]
+Vector.ones(5);
+// [1, 1, 1, 1, 1]
+```
+
+#### range
+
+```javascript
+// (Number, [Number], Number) => (Vector)
+Vector.range = function(start, [step], end, [type])
+```
+
+Create a vector containing the range from ```start``` to ```end``` in steps of ```step``` (optional). ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
+
+```javascript
+Vector.range(0, 5);
+// [0, 1, 2, 3, 4]
+
+Vector.range(0, 0.5, 2);
+// [0, 0.5, 1, 1.5]
+
+Vector.range(5, 0);
+// [5, 4, 3, 2, 1]
+
+Vector.range(2, 0.5, 0);
+// [2, 1.5, 1, 0.5]
 ```
 
 #### random
 
 ```javascript
-// (Number, Number) => (Matrix)
-Matrix.random = function(i, j, [deviation], [mean], [type])
+// (Number) => (Vector)
+Vector.random = function(count, [deviation], [mean], [type])
 ```
 
-Create an `i x j` matrix containing according to a normal distribution of standard
-`deviation` and `mean`. `type` is optional and specifies the type of `TypedArray` used in computations.
+Create a vector of `count` elements containing random values according to 
+a normal distribution of standard `deviation` and `mean`. `type` is optional 
+and specifies the type of `TypedArray` used in computations.
 
 ```javascript
-Matrix.random(2, 2);
-// e.g. [[0.6343338065780699, 0.04757974110543728], [0.9861055898945779, 0.38244577031582594]]
+Vector.random(3);
+// e.g. [0.9449769428465515, 0.07831531320698559, 0.15513482666574419]
 
-Matrix.random(2, 2, 4, -4);
-// e.g. [[-2.9426519656553864, -3.7901507886126637], [-0.3142812643200159, -3.3312301049008965]]
+Vector.random(3, 4, -4);
+// e.g. [-0.9220099672675133, -0.20406165812164545, -3.104398760944605]
 ```
 
 #### equals
 
 ```javascript
-// (Matrix, Matrix) => (Boolean)
-Matrix.equals = function(a, b)
+// (Vector, Vector) => (Boolean)
+Vector.equals = function(a, b)
 
-// (this, Matrix) => (Boolean)
-Matrix.prototype.equals = function(matrix)
+// (this, Vector) => (Boolean)
+Vector.prototype.equals = function(vector)
 ```
 
-Compare two matrices.
+Compare two vectors.
 
 ```javascript
-var a = new Matrix([[1, 2], [3, 4]]),
-    b = new Matrix([[1, 2], [3, 4]]);
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
 
-Matrix.equals(a, b);
+Vector.equals(a, b);
+a.equals(b);
+// false
+
+b = new Vector([1, 2, 3]);
+
+Vector.equals(a, b);
 a.equals(b);
 // true
 ```
@@ -462,114 +322,158 @@ a.equals(b);
 #### get
 
 ```javascript
-// (this, Number, Number) => (Number)
-Matrix.prototype.get = function(i, j)
+// (this, Number) => (Number)
+Vector.prototype.get = function(index)
 ```
 
-Get element at row ```i```, column ```j```.
+Get value of an element at ```index```.
 
 ```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
+var a = new Vector([1, 2, 3]);
 
-a.get(0, 0);
-// 1
-
-a.get(0, 1);
+a.get(1);
 // 2
 
-a.get(1, 0)
+a.get(2);
 // 3
+```
 
-a.get(1, 1);
-// 4
+#### min
+
+```javascript
+// (this) => (Number)
+Vector.prototype.min = function()
+```
+
+Get the minimum value of a vector.
+
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a.min();
+// 1
+```
+
+#### max
+
+```javascript
+// (this) => (Number)
+Vector.prototype.max = function()
+```
+
+Get the maximum value of a vector.
+
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a.max();
+// 3
 ```
 
 #### set
 
 ```javascript
-// (this, Number, Number, Number) => (this)
-Matrix.prototype.set = function(i, j, value)
-```
-
-Set the value of an element at row ```i```, column ```j```.
-
-```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
-
-a.set(1, 0, 10);
-// a := [[1, 2], [10, 4]]
-```
-
-#### swap
-
-```javascript
 // (this, Number, Number) => (this)
-Matrix.prototype.swap = function(i, j)
+Vector.prototype.set = function(index, value)
 ```
 
-Swaps the position of rows ```i``` and ```j```.
+Set value of an element at ```index```.
 
 ```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
+var a = new Vector([1, 2, 3]);
 
-a.swap(0, 1);
-// a := [[3, 4], [1, 2]]
+a.set(0, 10);
+// a := [10, 2, 3]
+```
+
+#### combine
+
+```javascript
+// (Vector, Vector) => (Vector)
+Vector.combine = function(a, b)
+
+// (this, Vector) => (Vector)
+Vector.prototype.combine = function(vector)
+```
+
+Combines two vectors.
+
+```javascript
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
+
+Vector.combine(a, b)
+// [1, 2, 3, 4, 5, 6]
+
+a.combine(b);
+// a := [1, 2, 3, 4, 5, 6]
+```
+
+#### push
+
+```javascript
+// (this, Number) => (this)
+Vector.prototype.push = function(value)
+```
+
+Pushes ```value``` into the vector.
+
+```javascript
+var a = new Vector([1, 2, 3]);
+
+a.push(4);
+// a := [1, 2, 3, 4]
 ```
 
 #### map
 
 ```javascript
-// (this, Function) => (Matrix)
-Matrix.prototype.map = function(callback)
+// (this, Function) => (Vector)
+Vector.prototype.map = function(callback)
 ```
 
-Maps a function ```callback``` to all elements of the matrix.
+Maps a function ```callback(value, index)``` to all elements of the vector.
 
 ```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
+var a = new Vector([1, 2, 3]);
 
 a.map(x => x / 2);
-// [[0.5, 1], [1.5, 2]]
+// [0.5, 1, 1.5]
 ```
 
 #### each
 
 ```javascript
 // (this, Function) => (this)
-Matrix.prototype.each = function(callback)
+Vector.prototype.each = function(callback)
 ```
 
-Calls ```callback(value, i, j)``` for each element in the matrix.
+Calls ```callback(value, index)``` for each element in the vector.
 
 ```javascript
-function log(x, i, j) {
-  console.log(x, i, j);
-}
+var a = new Vector([1, 2, 3]);
 
-var a = new Matrix([[1, 2], [3, 4]]);
-
-a.each(log);
-// 1 0 0
-// 2 0 1
-// 3 1 0
-// 4 1 1
+a.each(x => console.log(x));
+// 1
+// 2
+// 3
 ```
 
 #### reduce
 
 ```javascript
 // (this, Function) => (Number)
-Matrix.prototype.reduce = function(callback)
+Vector.prototype.reduce = function(callback)
 ```
 
-Matrix reduction. Equivalent to [`TypedArray.prototype.reduce`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray/reduce).
+Vector reduction. Equivalent to [`TypedArray.prototype.reduce`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray/reduce).
 
 ```javascript
 function sum(a, b) {
   return a + b;
 }
 
-var a = new Matrix([[1, 2], [3, 4]]);
+var a = new Vector([1, 2, 3, 4]);
 
 a.reduce(sum);
 // 10
@@ -579,29 +483,29 @@ a.reduce(sum);
 
 ```javascript
 // (this) => (String)
-Matrix.prototype.toString = function()
+Vector.prototype.toString = function()
 ```
 
-Convert matrix to string.
+Convert vector to string.
 
 ```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
+var a = new Vector([1, 2, 3]);
 
 a.toString();
-// '[[1,2], \n[3,4]]'
+// '[1, 2, 3]'
 ```
 
 #### toArray
 
 ```javascript
 // (this) => (Array)
-Matrix.prototype.toArray = function()
+Vector.prototype.toArray = function()
 ```
 
-Convert matrix to array.
+Convert vector to array.
 
 ```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
+var a = new Vector([1, 2, 3]);
 
 a = a.toArray();
 // a instanceof Array === true
