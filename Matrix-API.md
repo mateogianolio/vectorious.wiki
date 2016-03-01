@@ -32,6 +32,7 @@ The following matrix operations and methods are implemented in `matrix.js`.
 * [`add`](#add)
 * [`subtract`](#subtract)
 * [`scale`](#scale)
+* [`product`](#product)
 * [`multiply`](#multiply)
 * [`transpose`](#transpose)
 * [`inverse`](#inverse)
@@ -56,6 +57,7 @@ The following matrix operations and methods are implemented in `matrix.js`.
 * [`swap`](#swap)
 * [`map`](#map)
 * [`each`](#each)
+* [`reduce`](#reduce)
 * [`toString`](#tostring)
 * [`toArray`](#toarray)
 
@@ -116,6 +118,29 @@ Matrix.prototype.scale = function(scalar)
 ```
 
 Multiply all elements in matrix with a [scalar](http://en.wikipedia.org/wiki/Matrix_multiplication#Scalar_multiplication).
+
+#### product
+
+```javascript
+// (Matrix, Matrix) => (Matrix)
+Matrix.product = function(a, b)
+
+// (this, Matrix) => (this)
+Matrix.prototype.product = function(matrix)
+```
+
+Gets the [Hadamard product](https://en.wikipedia.org/wiki/Hadamard_product_(matrices)) (element-wise multiplication) of two matrices.
+
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]),
+    b = new Matrix([[5, 6], [7, 8]]);
+
+Matrix.product(a, b);
+// [[5, 12], [21, 32]]
+
+a.product(b);
+// a := [[5, 12], [21, 32]]
+```
 
 ```javascript
 var a = new Matrix([[1, 2], [3, 4]]);
@@ -527,13 +552,37 @@ Matrix.prototype.each = function(callback)
 Calls ```callback(value, i, j)``` for each element in the matrix.
 
 ```javascript
+function log(x, i, j) {
+  console.log(x, i, j);
+}
+
 var a = new Matrix([[1, 2], [3, 4]]);
 
-a.each((x, i, j) => console.log(x, i, j));
+a.each(log);
 // 1 0 0
 // 2 0 1
 // 3 1 0
 // 4 1 1
+```
+
+#### reduce
+
+```javascript
+// (this, Function) => (Number)
+Matrix.prototype.reduce = function(callback)
+```
+
+Matrix reduction. Equivalent to [`TypedArray.prototype.reduce`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray/reduce).
+
+```javascript
+function sum(a, b) {
+  return a + b;
+}
+
+var a = new Matrix([[1, 2], [3, 4]]);
+
+a.reduce(sum);
+// 10
 ```
 
 #### toString
