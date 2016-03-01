@@ -47,6 +47,7 @@ The following vector operations and methods are implemented in ```vector.js```.
 * [```push```](#push)
 * [```map```](#map)
 * [```each```](#each)
+* [```reduce```](#reduce)
 * [```toString```](#tostring)
 * [```toArray```](#toarray)
 
@@ -450,12 +451,36 @@ Vector.prototype.each = function(callback)
 Calls ```callback(value, index)``` for each element in the vector.
 
 ```javascript
+function log(x) {
+  console.log(x);
+}
+
 var a = new Vector([1, 2, 3]);
 
-a.each(x => console.log(x));
+a.each(log);
 // 1
 // 2
 // 3
+```
+
+#### reduce
+
+```javascript
+// (this, Function) => (Number)
+Vector.prototype.reduce = function(callback)
+```
+
+Vector reduction. Equivalent to [`TypedArray.prototype.reduce`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray/reduce).
+
+```javascript
+function sum(a, b) {
+  return a + b;
+}
+
+var a = new Vector([1, 2, 3, 4]);
+
+a.reduce(sum);
+// 10
 ```
 
 #### toString
