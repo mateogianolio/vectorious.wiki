@@ -142,16 +142,6 @@ a.product(b);
 // a := [[5, 12], [21, 32]]
 ```
 
-```javascript
-var a = new Matrix([[1, 2], [3, 4]]);
-
-Matrix.scale(a, 2);
-// [[2, 4], [6, 8]]
-
-a.scale(b);
-// a := [[2, 4], [6, 8]]
-```
-
 #### multiply
 
 ```javascript
