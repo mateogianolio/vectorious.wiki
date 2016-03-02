@@ -211,3 +211,52 @@ a.diag() x 566,662 ops/sec ±1.77% (69 runs sampled)
 a.trace() x 445,064 ops/sec ±3.71% (70 runs sampled)
 a.swap(i, j) x 108,871 ops/sec ±4.25% (92 runs sampled)
 ```
+
+### [4.3.0](https://github.com/mateogianolio/vectorious/releases/tag/4.3.0)
+
+```
+$ npm run benchmark
+
+> vectorious@4.3.0 benchmark /Users/mg/Projects/javascript/vectorious
+> node ./benchmarks/vector.js && node ./benchmarks/matrix.js
+
+a, b = Vector.random(1024)
+Vector.zeros(1024) x 181,442 ops/sec ±7.67% (53 runs sampled)
+Vector.ones(1024) x 154,667 ops/sec ±12.96% (50 runs sampled)
+Vector.range(0, 1024) x 61,595 ops/sec ±5.61% (69 runs sampled)
+Vector.combine(a, b) x 35,747 ops/sec ±17.06% (42 runs sampled)
+Vector.add(a, b) x 156,857 ops/sec ±8.60% (52 runs sampled)
+Vector.subtract(a, b) x 175,857 ops/sec ±9.05% (56 runs sampled)
+Vector.scale(a, Math.random()) x 188,762 ops/sec ±7.78% (59 runs sampled)
+Vector.project(a, b) x 172,576 ops/sec ±7.34% (53 runs sampled)
+a.add(b) x 4,232,630 ops/sec ±1.01% (88 runs sampled)
+a.subtract(b) x 4,327,008 ops/sec ±0.78% (90 runs sampled)
+a.scale(Math.random()) x 5,685,433 ops/sec ±0.80% (92 runs sampled)
+a.normalize() x 3,385,927 ops/sec ±5.39% (78 runs sampled)
+a.dot(b) x 2,617,157 ops/sec ±5.58% (64 runs sampled)
+a.magnitude() x 11,150,429 ops/sec ±3.95% (84 runs sampled)
+a.angle(b) x 915,853 ops/sec ±0.88% (88 runs sampled)
+a.project(b) x 1,071,345 ops/sec ±11.46% (55 runs sampled)
+
+a, b = Matrix.random(128, 128)
+Matrix.identity(128) x 9,598 ops/sec ±10.59% (59 runs sampled)
+Matrix.magic(128) x 1,947 ops/sec ±9.40% (60 runs sampled)
+Matrix.zeros(128, 128) x 8,752 ops/sec ±9.35% (53 runs sampled)
+Matrix.ones(128, 128) x 8,545 ops/sec ±7.02% (58 runs sampled)
+Matrix.plu(a) x 354 ops/sec ±3.53% (74 runs sampled)
+Matrix.augment(a, b) x 2,384 ops/sec ±6.79% (65 runs sampled)
+Matrix.add(a, b) x 10,049 ops/sec ±7.15% (73 runs sampled)
+Matrix.subtract(a, b) x 10,139 ops/sec ±5.31% (71 runs sampled)
+Matrix.scale(Math.random()) x 10,386 ops/sec ±5.74% (71 runs sampled)
+a.add(b) x 116,331 ops/sec ±7.54% (70 runs sampled)
+a.subtract(b) x 86,876 ops/sec ±15.89% (63 runs sampled)
+a.scale(Math.random()) x 209,245 ops/sec ±1.67% (86 runs sampled)
+a.multiply(b) x 4,472 ops/sec ±4.65% (72 runs sampled)
+a.transpose() x 7,027 ops/sec ±5.73% (71 runs sampled)
+a.gauss() x 6,071 ops/sec ±6.64% (69 runs sampled)
+a.lu() x 594 ops/sec ±4.06% (79 runs sampled)
+a.plu() x 814 ops/sec ±2.58% (83 runs sampled)
+a.solve() x 681 ops/sec ±4.29% (74 runs sampled)
+a.trace() x 394,579 ops/sec ±4.28% (61 runs sampled)
+a.swap(i, j) x 89,819 ops/sec ±5.08% (71 runs sampled)
+```
