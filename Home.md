@@ -6,8 +6,6 @@
 [`ones`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#ones)
 [`random`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#random)
 
-**operate**
-
 [`add`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#add)
 [`subtract`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#subtract)
 [`scale`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#scale)
@@ -29,13 +27,9 @@
 [`augment`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#augment)
 [`swap`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#swap)
 
-**iterate**
-
 [`map`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#map)
 [`each`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#each)
 [`reduce`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#reduce)
-
-**convert**
 
 [`toString`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#tostring)
 [`toArray`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#toarray)
@@ -46,8 +40,6 @@
 [`ones`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#ones)
 [`range`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#range)
 [`random`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#random)
-
-**operate**
 
 [`add`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#add)
 [`subtract`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#subtract)
@@ -65,13 +57,9 @@
 [`combine`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#combine)
 [`push`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#push)
 
-**iterate**
-
 [`map`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#map)
 [`each`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#each)
 [`reduce`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#reduce)
-
-**convert**
 
 [`toString`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#tostring)
 [`toArray`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#toarray)
@@ -87,8 +75,6 @@ var BLAS = require('vectorious').BLAS;
 // BLAS.asum(data);
 ```
 
-**level 1**
-
 [`?asum`](https://software.intel.com/node/e49cf403-8071-4252-a85f-28964ac3da9e#E49CF403-8071-4252-A85F-28964AC3DA9E)
 [`?axpy`](https://software.intel.com/node/e25d8e10-0440-4827-bc58-bc71128ea6ee#E25D8E10-0440-4827-BC58-BC71128EA6EE)
 [`?copy`](https://software.intel.com/node/20a9ac46-ce44-4a6a-8ce4-6a53d802a0b5#20A9AC46-CE44-4A6A-8CE4-6A53D802A0B5)
@@ -101,8 +87,6 @@ var BLAS = require('vectorious').BLAS;
 [`?scal`](https://software.intel.com/node/7269dcfe-7235-4690-a69e-d08712d8fc44#7269DCFE-7235-4690-A69E-D08712D8FC44)
 [`?swap`](https://software.intel.com/node/423ea638-1a23-46d8-a882-e022064edad7#423EA638-1A23-46D8-A882-E022064EDAD7)
 [`i?amax`](https://software.intel.com/node/c43c2490-109a-4a3b-8c5c-e8b67224bc03#C43C2490-109A-4A3B-8C5C-E8B67224BC03)
-
-**level 2**
 
 [`?gbmv`](https://software.intel.com/node/bc780af8-f243-4a20-b264-06424a8b5621#BC780AF8-F243-4A20-B264-06424A8B5621)
 [`?gemv`](https://software.intel.com/node/443228c4-626e-48a7-b230-26fb061eacf2#443228C4-626E-48A7-B230-26FB061EACF2)
@@ -120,8 +104,6 @@ var BLAS = require('vectorious').BLAS;
 [`?tpsv`](https://software.intel.com/node/0eecd264-9871-4097-8af5-68eedae0d00a#0EECD264-9871-4097-8AF5-68EEDAE0D00A)
 [`?trmv`](https://software.intel.com/node/feb986db-24ff-4e64-9c44-289dde419eeb#FEB986DB-24FF-4E64-9C44-289DDE419EEB)
 [`?trsv`](https://software.intel.com/node/d8733073-f041-4aa1-b82c-123dfa993ad7#D8733073-F041-4AA1-B82C-123DFA993AD7)
-
-**level 3**
 
 [`?gemm`](https://software.intel.com/node/90eaa001-d4c8-4211-9ea0-b62f5ade9cf0#90EAA001-D4C8-4211-9EA0-B62F5ADE9CF0)
 [`?symm`](https://software.intel.com/node/cae55cbe-8e83-4c7f-9c54-0a8598f8a8ef#CAE55CBE-8E83-4C7F-9C54-0A8598F8A8EF)
