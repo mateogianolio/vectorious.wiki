@@ -134,7 +134,7 @@ Vector.prototype.normalize = function()
 ```javascript
 var a = new Vector([1, 2, 3]);
 
-Vector.normalize();
+Vector.normalize(a);
 // [0.2672612419124244, 0.5345224838248488, 0.8017837257372732]
 
 a.normalize();
