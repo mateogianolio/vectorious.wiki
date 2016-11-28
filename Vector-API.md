@@ -24,6 +24,26 @@ var vector = new Vector(matrix);
 
 The following vector operations and methods are implemented in ```vector.js```.
 
+### List of properties
+* [```x```, ```y```, ```z``` and ```w```](#x-y-z-and-w)
+
+#### x, y, z and w
+
+Short-hands for getting/setting the first four elements of a vector.
+
+```javascript
+var a = new Vector([1, 2, 3, 4]);
+
+a.x = 4;
+// [4, 2, 3, 4]
+
+a.x + a.w;
+// 8
+
+a.y = a.z;
+// [4, 3, 3, 4]
+```
+
 ### List of methods
 
 * [```add```](#add)
