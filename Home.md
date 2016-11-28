@@ -40,7 +40,7 @@
 
 ### Properties
 
-[`.x`, `.y`, `.z` and `.w`](#x-y-z-and-w)
+[`.x`, `.y`, `.z` and `.w`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#x-y-z-and-w)
 
 ### Methods
 
