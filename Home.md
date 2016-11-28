@@ -38,11 +38,11 @@
 
 ## [**Vector**](https://github.com/mateogianolio/vectorious/wiki/Vector-API)
 
-### Properties
+### [Properties](https://github.com/mateogianolio/vectorious/wiki/Vector-API#list-of-properties)
 
 [`.x`, `.y`, `.z` and `.w`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#x-y-z-and-w)
 
-### Methods
+### [Methods](https://github.com/mateogianolio/vectorious/wiki/Vector-API#list-of-methods)
 
 [`zeros`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#zeros)
 [`ones`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#ones)
