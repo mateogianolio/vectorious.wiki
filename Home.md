@@ -1,6 +1,6 @@
 ## [**Matrix**](https://github.com/mateogianolio/vectorious/wiki/Matrix-API)
 
-### Methods
+### [Methods](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#list-of-methods)
 
 [`identity`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#identity)
 [`magic`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#magic)
