@@ -1,5 +1,7 @@
 ## [**Matrix**](https://github.com/mateogianolio/vectorious/wiki/Matrix-API)
 
+### Methods
+
 [`identity`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#identity)
 [`magic`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#magic)
 [`zeros`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#zeros)
@@ -35,6 +37,12 @@
 [`toArray`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#toarray)
 
 ## [**Vector**](https://github.com/mateogianolio/vectorious/wiki/Vector-API)
+
+### Properties
+
+[`.x`, `.y`, `.z` and `.w`](#x-y-z-and-w)
+
+### Methods
 
 [`zeros`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#zeros)
 [`ones`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#ones)
