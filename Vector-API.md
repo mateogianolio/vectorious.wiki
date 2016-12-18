@@ -54,6 +54,7 @@ a.y = a.z;
 * [```magnitude```](#magnitude)
 * [```angle```](#angle)
 * [```project```](#project)
+* [```fill```](#fill)
 * [```zeros```](#zeros)
 * [```ones```](#ones)
 * [```range```](#range)
@@ -240,6 +241,23 @@ Vector.project(a, b);
 
 a.project(b);
 // b := [1.6623376623376624, 2.077922077922078, 2.4935064935064934]
+```
+
+#### fill
+
+```javascript
+// (Number, [Number]) => (Vector)
+Vector.fill = function (count, [value], [type])
+```
+
+Create a vector of ```count``` elements of value ```value```. ```value``` defaults to 0 if not specified and ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
+
+```javascript
+Vector.fill(5);
+/// [0, 0, 0, 0, 0]
+
+Vector.fill(5, 2);
+/// [2, 2, 2, 2, 2]
 ```
 
 #### zeros
