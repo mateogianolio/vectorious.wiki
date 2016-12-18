@@ -44,6 +44,7 @@
 
 ### [Methods](https://github.com/mateogianolio/vectorious/wiki/Vector-API#list-of-methods)
 
+[`fill`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#fill)
 [`zeros`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#zeros)
 [`ones`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#ones)
 [`range`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#range)
