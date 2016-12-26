@@ -126,10 +126,10 @@ a.subtract(b);
 Vector.binOp = function(a, b, op)
 
 // (this, Vector, Function) => (this)
-Vector.prototype.subtract = function(vector, op)
+Vector.prototype.binOp = function(vector, op)
 ```
 
-Combines two vectors by applying a binary operation function on all elements of the same index.
+Combines two vectors by applying a binary operation function `op(x, y, index)` on all elements of the same index.
 
 ```javascript
 var a = new Vector([1, 2, 3]),
