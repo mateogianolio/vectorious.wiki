@@ -48,6 +48,7 @@ a.y = a.z;
 
 * [```add```](#add)
 * [```subtract```](#subtract)
+* [```binOp```](#binop)
 * [```scale```](#scale)
 * [```normalize```](#normalize)
 * [```dot```](#dot)
@@ -116,6 +117,33 @@ Vector.subtract(a, b);
 
 a.subtract(b);
 // a := [-3, -3, -3]
+```
+
+#### binOp
+
+```javascript
+// (Vector, Vector, Function) => (Vector)
+Vector.binOp = function(a, b, op)
+
+// (this, Vector, Function) => (this)
+Vector.prototype.subtract = function(vector, op)
+```
+
+Combines two vectors by applying a binary operation function on all elements of the same index.
+
+```javascript
+var a = new Vector([1, 2, 3]),
+    b = new Vector([4, 5, 6]);
+
+Vector.binOp(a, b, function (x, y) {
+  return x - y;
+});
+// [-3, -3, -3]
+
+a.binOp(b, function (x, y) {
+  return x * y;
+});
+// a := [4, 10, 18]
 ```
 
 #### scale
