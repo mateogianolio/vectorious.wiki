@@ -52,6 +52,7 @@
 
 [`add`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#add)
 [`subtract`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#subtract)
+[`binOp`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#binop)
 [`scale`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#scale)
 [`normalize`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#normalize)
 [`dot`](https://github.com/mateogianolio/vectorious/wiki/Vector-API#dot)
