@@ -4,6 +4,7 @@
 
 [`identity`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#identity)
 [`magic`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#magic)
+[`fill`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#fill)
 [`zeros`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#zeros)
 [`ones`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#ones)
 [`random`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#random)
@@ -12,6 +13,7 @@
 [`subtract`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#subtract)
 [`scale`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#scale)
 [`product`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#product)
+[`binOp`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#binop)
 [`multiply`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#multiply)
 [`transpose`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#transpose)
 [`inverse`](https://github.com/mateogianolio/vectorious/wiki/Matrix-API#inverse)
