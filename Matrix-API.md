@@ -33,6 +33,7 @@ The following matrix operations and methods are implemented in `matrix.js`.
 * [`subtract`](#subtract)
 * [`scale`](#scale)
 * [`product`](#product)
+* [`binOp`](#binop)
 * [`multiply`](#multiply)
 * [`transpose`](#transpose)
 * [`inverse`](#inverse)
@@ -48,6 +49,7 @@ The following matrix operations and methods are implemented in `matrix.js`.
 * [`determinant`](#determinant)
 * [`identity`](#identity)
 * [`magic`](#magic)
+* [`fill`](#fill)
 * [`zeros`](#zeros)
 * [`ones`](#ones)
 * [`random`](#random)
@@ -139,6 +141,33 @@ Matrix.product(a, b);
 // [[5, 12], [21, 32]]
 
 a.product(b);
+// a := [[5, 12], [21, 32]]
+```
+
+#### binOp
+
+```javascript
+// (Matrix, Matrix, Function) => (Matrix)
+Matrix.binOp = function(a, b, op)
+
+// (this, Matrix, Function) => (this)
+Matrix.prototype.binOp = function(matrix, op)
+```
+
+Combines two matrices by applying a binary operation function `op(a, b, index)` on all elements of the same index.
+
+```javascript
+var a = new Matrix([[1, 2], [3, 4]]),
+    b = new Matrix([[5, 6], [7, 8]]);
+
+Matrix.binOp(a, b, function (x, y) {
+  return x - y;
+});
+// [[-4, -4], [-4, -4]]
+
+a.binOp(b, function (x, y) {
+  return x * y;
+});
 // a := [[5, 12], [21, 32]]
 ```
 
@@ -390,6 +419,20 @@ Create a ```size x size``` [magic square matrix](http://en.wikipedia.org/wiki/Ma
 ```javascript
 Matrix.magic(3);
 // [[8, 1, 6], [3, 5, 7], [4, 9, 2]]
+```
+
+#### fill
+
+```javascript
+// (Number, Number, Number) => (Matrix)
+Matrix.fill = function(i, j, value, [type])
+```
+
+Create an ```i x j``` matrix with elements of `value`. ```type``` is optional and specifies the type of ```TypedArray``` used in computations.
+
+```javascript
+Matrix.fill(2, 2, 4);
+// [[4, 4], [4, 4]]
 ```
 
 #### zeros
