@@ -26,6 +26,7 @@ The following vector operations and methods are implemented in ```vector.js```.
 
 ### List of properties
 * [```x```, ```y```, ```z``` and ```w```](#x-y-z-and-w)
+* [length](#length)
 
 #### x, y, z and w
 
@@ -42,6 +43,14 @@ a.x + a.w;
 
 a.y = a.z;
 // [4, 3, 3, 4]
+```
+
+#### length
+
+Returns the length of a vector.
+
+```javascript
+new Vector([1, 2, 3, 4]).length; // 4
 ```
 
 ### List of methods
