@@ -63,6 +63,10 @@ The following matrix operations and methods are implemented in `matrix.js`.
 * [`toString`](#tostring)
 * [`toArray`](#toarray)
 
+### List of Properties
+
+* [`shape`](#shape)
+
 #### add
 
 ```javascript
@@ -648,4 +652,12 @@ var a = new Matrix([[1, 2], [3, 4]]);
 
 a = a.toArray();
 // a instanceof Array === true
+```
+
+#### shape
+
+Returns `[# rows, # columns]`.
+
+```javascript
+new Matrix([[1, 2, 3], [4, 5, 6]]).shape // [2, 3]
 ```
