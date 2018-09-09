@@ -350,6 +350,8 @@ Vector.range(2, 0.5, 0);
 
 #### random
 
+**WARNING: Read [#113](https://github.com/mateogianolio/vectorious/issues/113) before using this method. It might get deprecated or changed in future versions.**
+
 ```javascript
 // (Number) => (Vector)
 Vector.random = function(count, [deviation], [mean], [type])
