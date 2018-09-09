@@ -469,6 +469,8 @@ Matrix.ones(2, 2);
 
 #### random
 
+**WARNING: Read [#113](https://github.com/mateogianolio/vectorious/issues/113) before using this method. It might get deprecated or changed in future versions.**
+
 ```javascript
 // (Number, Number) => (Matrix)
 Matrix.random = function(i, j, [deviation], [mean], [type])
