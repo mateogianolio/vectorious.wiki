@@ -473,17 +473,16 @@ Matrix.ones(2, 2);
 
 ```javascript
 // (Number, Number) => (Matrix)
-Matrix.random = function(i, j, [deviation], [mean], [type])
+Matrix.random = function(i, j, [min = 0], [max = 1], [type])
 ```
 
-Create an `i x j` matrix containing according to a normal distribution of standard
-`deviation` and `mean`. `type` is optional and specifies the type of `TypedArray` used in computations.
+Create a random `i x j` matrix bounded by `min` and `max`. `type` is optional and specifies the type of `TypedArray` used in computations.
 
 ```javascript
 Matrix.random(2, 2);
 // e.g. [[0.6343338065780699, 0.04757974110543728], [0.9861055898945779, 0.38244577031582594]]
 
-Matrix.random(2, 2, 4, -4);
+Matrix.random(2, 2, -4, 4);
 // e.g. [[-2.9426519656553864, -3.7901507886126637], [-0.3142812643200159, -3.3312301049008965]]
 ```
 
