@@ -354,18 +354,17 @@ Vector.range(2, 0.5, 0);
 
 ```javascript
 // (Number) => (Vector)
-Vector.random = function(count, [deviation], [mean], [type])
+Vector.random = function(count, [min = 0], [max = 1], [type])
 ```
 
-Create a vector of `count` elements containing random values according to 
-a normal distribution of standard `deviation` and `mean`. `type` is optional 
+Create a vector of `count` elements containing random values bounded by `min` and `max`. `type` is optional 
 and specifies the type of `TypedArray` used in computations.
 
 ```javascript
 Vector.random(3);
 // e.g. [0.9449769428465515, 0.07831531320698559, 0.15513482666574419]
 
-Vector.random(3, 4, -4);
+Vector.random(3, -4, 4);
 // e.g. [-0.9220099672675133, -0.20406165812164545, -3.104398760944605]
 ```
 
